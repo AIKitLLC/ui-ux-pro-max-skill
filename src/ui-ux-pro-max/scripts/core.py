@@ -85,6 +85,11 @@ CSV_CONFIG = {
         "file": "google-fonts.csv",
         "search_cols": ["Family", "Category", "Stroke", "Classifications", "Keywords", "Subsets", "Designers"],
         "output_cols": ["Family", "Category", "Stroke", "Classifications", "Styles", "Variable Axes", "Subsets", "Designers", "Popularity Rank", "Google Fonts URL"]
+    },
+    "tactics": {
+        "file": "product-game-tactics.csv",
+        "search_cols": ["Tactic ID", "Tactic Name", "Keywords", "Example Game", "Slide Summary"],
+        "output_cols": ["Tactic ID", "Tactic Name", "Example Game", "Slide", "Keywords", "Slide Summary", "Game Framing", "Product Application", "UI/UX Hints", "Ethical Guardrail", "How To Build", "Common Mistake", "Source"]
     }
 }
 
@@ -93,7 +98,8 @@ CSV_CONFIG = {
 UNTRUNCATED_COLS = {
     "Code Example Good", "Code Example Bad", "Code Good", "Code Bad",
     "Implementation Checklist", "Design System Variables", "CSS Import",
-    "Tailwind Config", "GSAP Snippet",
+    "Tailwind Config", "GSAP Snippet", "Game Framing", "Product Application",
+    "UI/UX Hints", "Ethical Guardrail",
 }
 
 STACK_CONFIG = {
@@ -892,7 +898,8 @@ def _domain_keywords():
         "icons": ["icon", "icons", "lucide", "phosphor", "heroicons", "symbol", "glyph", "pictogram", "svg icon"],
         "gsap": ["gsap", "quickto", "scrolltrigger", "stagger", "magnetic cursor", "parallax", "page transition", "scroll reveal", "scroll-triggered", "scrollytelling", "flip plugin", "splittext", "shimmer", "skeleton loader"],
         "react": ["react", "next.js", "nextjs", "suspense", "memo", "usecallback", "useeffect", "rerender", "bundle", "waterfall", "barrel", "dynamic import", "rsc", "server component"],
-        "web": ["aria", "focus", "outline", "semantic", "virtualize", "autocomplete", "form", "input type", "preconnect", "drag reorder", "single pointer", "touch target", "native accessibility"]
+        "web": ["aria", "focus", "outline", "semantic", "virtualize", "autocomplete", "form", "input type", "preconnect", "drag reorder", "single pointer", "touch target", "native accessibility"],
+        "tactics": ["win streak", "daily streak", "product tactic", "game tactic", "retention", "streak", "onboarding"]
     }
     _DOMAIN_KEYWORDS_SIGNATURE = signature
     return _DOMAIN_KEYWORDS
@@ -930,7 +937,7 @@ def _rewrite_query_for_domain(query, domain, index):
 # deterministic instead of depending on dict/hash ordering.
 _DOMAIN_TIEBREAK_ORDER = [
     "ux", "product", "style", "color", "typography", "google-fonts",
-    "chart", "landing", "icons", "gsap", "react", "web",
+    "chart", "landing", "icons", "gsap", "react", "web", "tactics",
 ]
 _DOMAIN_TIEBREAK_RANK = {
     domain: rank for rank, domain in enumerate(_DOMAIN_TIEBREAK_ORDER)

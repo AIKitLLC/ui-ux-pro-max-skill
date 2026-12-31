@@ -25,6 +25,7 @@ python3 src/ui-ux-pro-max/scripts/search.py "<query>" --domain <domain> [-n <max
 - `web` - App interface guidelines (iOS/Android/React Native)
 - `google-fonts` - Individual Google Fonts lookup
 - `gsap` - GSAP animation skeletons by intensity tier (hover, scroll reveal, stagger, page transition, parallax, loading)
+- `tactics` - Product & Game Tactics: 20 engagement and retention patterns, framed for games and for non-game products
 
 **Design dials (optional, only with `--design-system`):**
 ```bash

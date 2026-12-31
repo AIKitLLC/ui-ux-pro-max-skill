@@ -58,6 +58,7 @@ Available domains:
 - `ux`: Interaction patterns, usability heuristics, and anti-patterns
 - `chart`: Data visualization and charting recommendations
 - `landing`: High-conversion page structures and CTA strategies
+- `tactics`: Product & Game Tactics — engagement and retention patterns for games and non-game products
 
 Stack-specific guidance:
 ```bash

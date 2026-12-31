@@ -203,6 +203,7 @@ Each rule includes:
 - **22 Tech Stacks** - React, Next.js, Astro, Vue, Nuxt.js, Nuxt UI, Svelte, SwiftUI, React Native, Flutter, HTML+Tailwind, shadcn/ui, Jetpack Compose, Angular, Laravel, Three.js, JavaFX, WPF, WinUI 3, UWP, Avalonia, Uno Platform
 - **141 UX Guidelines** - Best practices, anti-patterns, accessibility rules, resilient text layout, compact labels, cancellable interactions, web maps (attribution, map accessibility, choropleths, popups, clustering), and form error handling (clearing fixed errors, keeping input, unsaved-change warnings, undo, dialog focus). See [IME-safe Enter shortcuts](docs/ime-composition.md).
 - **194 Reasoning Rules** - Industry-specific design system generation (NEW in v2.0)
+- **20 Product & Game Tactics** - Engagement and retention patterns transcribed from Jacob Rodri's mobile-game tactics, framed for games and for SaaS, consumer apps, dev tools, and content sites. Search with `--domain tactics`. Source: [@jacobrodri_](https://x.com/jacobrodri_/status/2138278370404094235).
 
 ### Resilient Text and Compact UI
 
@@ -486,6 +487,7 @@ python3 .claude/skills/ui-ux-pro-max/scripts/search.py "icon button accessible l
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "orphan heading line balance" --domain ux
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "badge chip label wraps to second line" --domain ux
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "rapid chip animation interrupted" --domain ux
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "win streak retention" --domain tactics
 
 # RTL / Arabic, Hebrew, Persian interfaces (style and product domains)
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "dashboard" --domain style --rtl=full
