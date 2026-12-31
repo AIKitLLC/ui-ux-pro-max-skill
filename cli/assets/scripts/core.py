@@ -90,6 +90,11 @@ CSV_CONFIG = {
         "file": "product-game-tactics.csv",
         "search_cols": ["Tactic ID", "Tactic Name", "Keywords", "Example Game", "Slide Summary"],
         "output_cols": ["Tactic ID", "Tactic Name", "Example Game", "Slide", "Keywords", "Slide Summary", "Game Framing", "Product Application", "UI/UX Hints", "Ethical Guardrail", "How To Build", "Common Mistake", "Source"]
+    },
+    "psychology": {
+        "file": "product-psychology-principles.csv",
+        "search_cols": ["Principle ID", "Principle Name", "Keywords", "Example Product"],
+        "output_cols": ["Principle ID", "Principle Name", "Example Product", "Slide", "Keywords", "Slide Summary", "Product Framing", "Game Application", "Product Application", "UI/UX Hints", "Ethical Guardrail", "How To Build", "Common Mistake", "Related Game Tactic", "Source"]
     }
 }
 
@@ -99,7 +104,7 @@ UNTRUNCATED_COLS = {
     "Code Example Good", "Code Example Bad", "Code Good", "Code Bad",
     "Implementation Checklist", "Design System Variables", "CSS Import",
     "Tailwind Config", "GSAP Snippet", "Game Framing", "Product Application",
-    "UI/UX Hints", "Ethical Guardrail",
+    "UI/UX Hints", "Ethical Guardrail", "Product Framing", "Game Application",
 }
 
 STACK_CONFIG = {
@@ -899,7 +904,8 @@ def _domain_keywords():
         "gsap": ["gsap", "quickto", "scrolltrigger", "stagger", "magnetic cursor", "parallax", "page transition", "scroll reveal", "scroll-triggered", "scrollytelling", "flip plugin", "splittext", "shimmer", "skeleton loader"],
         "react": ["react", "next.js", "nextjs", "suspense", "memo", "usecallback", "useeffect", "rerender", "bundle", "waterfall", "barrel", "dynamic import", "rsc", "server component"],
         "web": ["aria", "focus", "outline", "semantic", "virtualize", "autocomplete", "form", "input type", "preconnect", "drag reorder", "single pointer", "touch target", "native accessibility"],
-        "tactics": ["win streak", "daily streak", "product tactic", "game tactic", "retention", "streak", "onboarding"]
+        "tactics": ["win streak", "daily streak", "product tactic", "game tactic", "retention", "streak", "onboarding"],
+        "psychology": ["social proof", "price anchoring", "anchoring", "hick's law", "loss aversion", "zeigarnik", "decoy effect", "endowment effect", "progressive disclosure", "peak-end", "paradox of choice", "framing effect", "labor illusion", "ikea effect", "von restorff", "default bias", "reciprocity", "goal-gradient", "cognitive fluency", "scarcity", "foot-in-the-door", "psychology principle", "product psychology", "habit"]
     }
     _DOMAIN_KEYWORDS_SIGNATURE = signature
     return _DOMAIN_KEYWORDS
@@ -937,7 +943,7 @@ def _rewrite_query_for_domain(query, domain, index):
 # deterministic instead of depending on dict/hash ordering.
 _DOMAIN_TIEBREAK_ORDER = [
     "ux", "product", "style", "color", "typography", "google-fonts",
-    "chart", "landing", "icons", "gsap", "react", "web", "tactics",
+    "chart", "landing", "icons", "gsap", "react", "web", "tactics", "psychology",
 ]
 _DOMAIN_TIEBREAK_RANK = {
     domain: rank for rank, domain in enumerate(_DOMAIN_TIEBREAK_ORDER)

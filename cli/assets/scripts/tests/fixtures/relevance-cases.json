@@ -21,7 +21,8 @@
       "react",
       "web",
       "google-fonts",
-      "tactics"
+      "tactics",
+      "psychology"
     ],
     "stacks": [
       "react",
@@ -1868,6 +1869,58 @@
         "domain-positive"
       ],
       "notes": "Daily streak tactic named on the Wordle slide."
+    },
+    {
+      "id": "domain-psychology-social-proof",
+      "split": "calibration",
+      "mode": "domain",
+      "query": "social proof psychology principle airbnb",
+      "domain": "psychology",
+      "judgments": [
+        {
+          "identity": {
+            "Principle Name": "Social Proof"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Principle Name": "Reciprocity"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "exact-intent",
+        "domain-positive"
+      ],
+      "notes": "Social Proof principle named on the Airbnb slide."
+    },
+    {
+      "id": "domain-psychology-anchoring-paraphrase",
+      "split": "held_out",
+      "mode": "domain",
+      "query": "price anchoring pricing enterprise",
+      "domain": "psychology",
+      "judgments": [
+        {
+          "identity": {
+            "Principle Name": "Price Anchoring"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Principle Name": "The Decoy Effect"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "paraphrase",
+        "domain-positive"
+      ],
+      "notes": "Price Anchoring principle named on the Apple slide."
     },
     {
       "id": "negative-gibberish-alpha",
