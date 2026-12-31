@@ -204,6 +204,7 @@ Each rule includes:
 - **141 UX Guidelines** - Best practices, anti-patterns, accessibility rules, resilient text layout, compact labels, cancellable interactions, web maps (attribution, map accessibility, choropleths, popups, clustering), and form error handling (clearing fixed errors, keeping input, unsaved-change warnings, undo, dialog focus). See [IME-safe Enter shortcuts](docs/ime-composition.md).
 - **194 Reasoning Rules** - Industry-specific design system generation (NEW in v2.0)
 - **20 Product & Game Tactics** - Engagement and retention patterns transcribed from Jacob Rodri's mobile-game tactics, framed for games and for SaaS, consumer apps, dev tools, and content sites. Search with `--domain tactics`. Source: [@jacobrodri_](https://x.com/jacobrodri_/status/2138278370404094235).
+- **20 Product Psychology Principles** - Psychological principles transcribed from Abdrazak's product slides, framed for games and for SaaS, consumer apps, dev tools, and content sites. Search with `--domain psychology`. Source: [@Abdraza33602160](https://x.com/Abdraza33602160/status/2138402020180582413).
 
 ### Resilient Text and Compact UI
 
@@ -488,6 +489,7 @@ python3 .claude/skills/ui-ux-pro-max/scripts/search.py "orphan heading line bala
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "badge chip label wraps to second line" --domain ux
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "rapid chip animation interrupted" --domain ux
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "win streak retention" --domain tactics
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "social proof anchoring" --domain psychology
 
 # RTL / Arabic, Hebrew, Persian interfaces (style and product domains)
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "dashboard" --domain style --rtl=full

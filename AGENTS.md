@@ -59,6 +59,7 @@ Available domains:
 - `chart`: Data visualization and charting recommendations
 - `landing`: High-conversion page structures and CTA strategies
 - `tactics`: Product & Game Tactics — engagement and retention patterns for games and non-game products
+- `psychology`: Product Psychology Principles — 20 principles framed for games and non-game products
 
 Stack-specific guidance:
 ```bash

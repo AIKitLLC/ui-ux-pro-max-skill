@@ -207,6 +207,7 @@ python3 {{SCRIPT_PATH}} "<keyword>" --domain <domain> [-n <max_results>]
 | Individual Google Fonts | `google-fonts` | `"variable sans serif" --domain google-fonts` |
 | GSAP animation snippets | `gsap` | `"scroll reveal stagger" --domain gsap` |
 | Product & Game Tactics | `tactics` | `"win streak retention" --domain tactics` |
+| Product Psychology Principles | `psychology` | `"social proof anchoring" --domain psychology` |
 | RTL compatibility | `style`, `product` | `"dashboard" --domain style --rtl=full` |
 
 ### Step 4: Stack Guidelines
@@ -244,6 +245,7 @@ python3 {{SCRIPT_PATH}} "virtualized list" --stack react-native
 | `icons` | Icon recommendations with import code | arrow, navigation, lucide, phosphor |
 | `google-fonts` | Individual Google Fonts lookup | sans serif, monospace, japanese, variable font, popular |
 | `tactics` | Product & Game Tactics for engagement and retention | win streak, daily streak, retention, onboarding, so close |
+| `psychology` | Product Psychology Principles for games and other products | social proof, anchoring, habit, loss aversion, scarcity |
 
 ### Available Stacks
 
