@@ -206,6 +206,7 @@ python3 {{SCRIPT_PATH}} "<keyword>" --domain <domain> [-n <max_results>]
 | Icon suggestions | `icons` | `"decorative icon aria hidden" --domain icons` |
 | Individual Google Fonts | `google-fonts` | `"variable sans serif" --domain google-fonts` |
 | GSAP animation snippets | `gsap` | `"scroll reveal stagger" --domain gsap` |
+| Product & Game Tactics | `tactics` | `"win streak retention" --domain tactics` |
 | RTL compatibility | `style`, `product` | `"dashboard" --domain style --rtl=full` |
 
 ### Step 4: Stack Guidelines
@@ -242,6 +243,7 @@ python3 {{SCRIPT_PATH}} "virtualized list" --stack react-native
 | `web` | App interface guidelines (iOS/Android/React Native) | accessibilityLabel, touch targets, safe areas, Dynamic Type |
 | `icons` | Icon recommendations with import code | arrow, navigation, lucide, phosphor |
 | `google-fonts` | Individual Google Fonts lookup | sans serif, monospace, japanese, variable font, popular |
+| `tactics` | Product & Game Tactics for engagement and retention | win streak, daily streak, retention, onboarding, so close |
 
 ### Available Stacks
 

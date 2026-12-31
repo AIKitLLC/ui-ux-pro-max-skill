@@ -20,7 +20,8 @@
       "gsap",
       "react",
       "web",
-      "google-fonts"
+      "google-fonts",
+      "tactics"
     ],
     "stacks": [
       "react",
@@ -1815,6 +1816,58 @@
         "routing-positive"
       ],
       "notes": "React performance terms should not route to generic UX."
+    },
+    {
+      "id": "domain-tactics-win-streak",
+      "split": "calibration",
+      "mode": "domain",
+      "query": "win streak free boosters royal match",
+      "domain": "tactics",
+      "judgments": [
+        {
+          "identity": {
+            "Tactic Name": "The Win Streak"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Tactic Name": "The Daily Streak"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "exact-intent",
+        "domain-positive"
+      ],
+      "notes": "Win-streak tactic named on the Royal Match slide."
+    },
+    {
+      "id": "domain-tactics-daily-streak-paraphrase",
+      "split": "held_out",
+      "mode": "domain",
+      "query": "daily streak missed day wordle",
+      "domain": "tactics",
+      "judgments": [
+        {
+          "identity": {
+            "Tactic Name": "The Daily Streak"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Tactic Name": "The Win Streak"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "paraphrase",
+        "domain-positive"
+      ],
+      "notes": "Daily streak tactic named on the Wordle slide."
     },
     {
       "id": "negative-gibberish-alpha",
