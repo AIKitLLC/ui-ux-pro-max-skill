@@ -100,6 +100,11 @@ CSV_CONFIG = {
         "file": "game-economy-mechanics.csv",
         "search_cols": ["Mechanic ID", "Mechanic Name", "Keywords"],
         "output_cols": ["Mechanic ID", "Mechanic Name", "Slide", "Keywords", "Slide Summary", "Slide Framing", "Slide Example", "Why It Works (Synthesis)", "Product Application (Synthesis)", "UI/UX Hints (Synthesis)", "Ethical Guardrail (Synthesis)", "How To Build", "Common Mistake", "Related Game Tactics", "Related Psychology Principles", "Source"]
+    },
+    "polish": {
+        "file": "game-polish-feel.csv",
+        "search_cols": ["Trick ID", "Trick Name", "Keywords", "Seen In"],
+        "output_cols": ["Trick ID", "Trick Name", "Slide", "Seen In", "Keywords", "Slide Summary", "Slide Framing", "AI Prompt", "How To Build", "Common Mistake", "Implementation Recipe (Synthesis)", "Web & App UI Adaptation (Synthesis)", "Related Game Tactics", "Related Psychology Principles", "Related Economy Mechanics", "Source"]
     }
 }
 
@@ -112,7 +117,8 @@ UNTRUNCATED_COLS = {
     "UI/UX Hints", "Ethical Guardrail", "Product Framing", "Game Application",
     "Slide Framing", "Slide Example", "Why It Works (Synthesis)",
     "Product Application (Synthesis)", "UI/UX Hints (Synthesis)",
-    "Ethical Guardrail (Synthesis)",
+    "Ethical Guardrail (Synthesis)", "AI Prompt",
+    "Implementation Recipe (Synthesis)", "Web & App UI Adaptation (Synthesis)",
 }
 
 STACK_CONFIG = {
@@ -914,7 +920,8 @@ def _domain_keywords():
         "web": ["aria", "focus", "outline", "semantic", "virtualize", "autocomplete", "form", "input type", "preconnect", "drag reorder", "single pointer", "touch target", "native accessibility"],
         "tactics": ["win streak", "daily streak", "product tactic", "game tactic", "retention", "streak", "onboarding"],
         "psychology": ["social proof", "price anchoring", "anchoring", "hick's law", "loss aversion", "zeigarnik", "decoy effect", "endowment effect", "progressive disclosure", "peak-end", "paradox of choice", "framing effect", "labor illusion", "ikea effect", "von restorff", "default bias", "reciprocity", "goal-gradient", "cognitive fluency", "scarcity", "foot-in-the-door", "psychology principle", "product psychology", "habit"],
-        "economy": ["game economy", "gold sink", "gold sinks", "currency sink", "currency faucet", "currency faucets", "dynamic pricing", "resource scarcity", "item durability", "crafting loop", "crafting loops", "merchant restocking", "inflation control", "endgame economy", "economy mechanic", "economy mechanics", "faucet", "sinks", "durability", "restocking", "inflation"]
+        "economy": ["game economy", "gold sink", "gold sinks", "currency sink", "currency faucet", "currency faucets", "dynamic pricing", "resource scarcity", "item durability", "crafting loop", "crafting loops", "merchant restocking", "inflation control", "endgame economy", "economy mechanic", "economy mechanics", "faucet", "sinks", "durability", "restocking", "inflation"],
+        "polish": ["game polish", "premium feel", "game feel", "ai game", "style bible", "one style everywhere", "purple gradient", "kill the purple gradient", "buttons with weight", "press weight", "sound before polish", "real fonts", "empty space", "one hero color", "contact shadow", "contact shadows", "shadows ground", "animate the reward", "count-up", "teach in 3 seconds", "ghost finger", "cut half the features", "strangers playtest", "playtest", "juice"]
     }
     _DOMAIN_KEYWORDS_SIGNATURE = signature
     return _DOMAIN_KEYWORDS
@@ -953,7 +960,7 @@ def _rewrite_query_for_domain(query, domain, index):
 _DOMAIN_TIEBREAK_ORDER = [
     "ux", "product", "style", "color", "typography", "google-fonts",
     "chart", "landing", "icons", "gsap", "react", "web", "tactics", "psychology",
-    "economy",
+    "economy", "polish",
 ]
 _DOMAIN_TIEBREAK_RANK = {
     domain: rank for rank, domain in enumerate(_DOMAIN_TIEBREAK_ORDER)

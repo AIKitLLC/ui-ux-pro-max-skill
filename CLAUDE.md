@@ -28,6 +28,7 @@ python3 src/ui-ux-pro-max/scripts/search.py "<query>" --domain <domain> [-n <max
 - `tactics` - Product & Game Tactics: 20 engagement and retention patterns, framed for games and for non-game products
 - `psychology` - Product Psychology Principles: 20 principles from successful products, framed for games and for non-game products
 - `economy` - Game Economy Mechanics: 10 game economy field notes, framed for games and for non-game products (SaaS, apps, creator tools, e-commerce, playable ads)
+- `polish` - Game Polish / Premium Feel: 12 tricks ("Why AI Games Look Cheap") for AI-built games and web/app UIs, with verbatim AI prompts and synthesized implementation recipes
 
 **Design dials (optional, only with `--design-system`):**
 ```bash
