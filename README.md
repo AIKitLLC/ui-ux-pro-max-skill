@@ -1,4 +1,49 @@
-# [UI UX Pro Max](https://uupm.cc)
+# UI UX Pro Max — AI Kit Edition
+
+**Design guidance for AI coding agents building websites, apps, games, and 3D scenes: 18 searchable domains and 23 technology stacks in one skill.**
+
+This is an [AI Kit](https://ai-kit.net) extension of [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). It keeps the original UI/UX library and adds [product and game tactics](docs/product-game-tactics.md), [product psychology](docs/product-psychology-principles.md), [game economy](docs/game-economy-mechanics.md), [game polish](docs/game-polish-feel.md), [game design maps](docs/game-design-maps.md), and [3D studio prompting](docs/3d-studio-prompting.md).
+
+**[Master Prompt](MASTER-PROMPT.txt)** ([Markdown version](docs/MASTER-PROMPT.md)) · **[Skill Taxonomy](docs/SKILL-TAXONOMY.md)** · **[Installation](#installation)** · **[AI Kit](https://ai-kit.net)**
+
+## Quick Start
+
+**No install:** Copy [MASTER-PROMPT.txt](MASTER-PROMPT.txt) into the system prompt or custom instructions of ChatGPT, Claude, Grok, Cursor, or Codex.
+
+**Search the library** (Python 3, no dependencies):
+
+```bash
+git clone https://github.com/AIKitLLC/ui-ux-pro-max-skill.git
+cd ui-ux-pro-max-skill
+python3 src/ui-ux-pro-max/scripts/search.py --list-categories
+python3 src/ui-ux-pro-max/scripts/search.py "gold sink" --domain economy -n 1
+python3 src/ui-ux-pro-max/scripts/search.py "retention streak" --category game-design
+```
+
+**Use as a Claude Code skill:** From this checkout, copy the skill into your project:
+
+```bash
+mkdir -p /path/to/your-project/.claude/skills
+cp -r .claude/skills/ui-ux-pro-max /path/to/your-project/.claude/skills/ui-ux-pro-max
+```
+
+Then ask your agent: *"Build a landing page for my SaaS product using UI UX Pro Max."*
+
+> The npm CLI and the GitHub install commands in the [Installation](#installation) section below refer to the original project. Use the files in this repository to get the AI Kit additions.
+
+## More from AI Kit
+
+- [Awesome Blood](https://github.com/AIKitLLC/awesome-blood) — Daily-verified directory of the Blood programming language ecosystem.
+- [AI Kit Fleet](https://github.com/AIKitLLC/aikit-fleet) — SDKs and CLI for AI Kit Studio.
+- [AI Kit World](https://github.com/AIKitLLC/aikit-world-si) — AI Kit's world and comic studio project.
+- [ai-kit.net](https://ai-kit.net) — AI Kit products and services.
+- [All AI Kit open-source projects](https://github.com/AIKitLLC?tab=repositories)
+
+---
+
+## Original Project and Translations
+
+The remaining sections document the [original project](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), with additional AI Kit usage instructions under [Usage](#usage).
 
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.az.md">🇦🇿 Azərbaycanca</a> |
