@@ -3438,22 +3438,88 @@
       }
     },
     {
+      "actual": [
+        {},
+        {},
+        {}
+      ],
+      "diagnostics": {
+        "abstained": false,
+        "calibration_version": "2026-08-12-v1",
+        "margin": 12.10219293752877,
+        "normalized_query": "render harness playwright webgpu deterministic clock proof stills",
+        "query_rewrites": [],
+        "reason": "matched",
+        "runner_up_score": 5.223398519209389,
+        "search_query": "render harness playwright webgpu deterministic clock proof stills",
+        "token_coverage": 1.0,
+        "top_score": 17.32559145673816
+      },
+      "expectedRoute": null,
+      "grades": [
+        2,
+        0,
+        0
+      ],
+      "id": "domain-3d-render-harness-clock",
+      "route": "3d",
+      "scores": {
+        "mrr3": 1.0,
+        "ndcg3": 0.8262346571285599,
+        "p1": 1.0,
+        "p3": 0.3333333333333333
+      }
+    },
+    {
+      "actual": [
+        {},
+        {},
+        {}
+      ],
+      "diagnostics": {
+        "abstained": false,
+        "calibration_version": "2026-08-12-v1",
+        "margin": 20.115395517544343,
+        "normalized_query": "unreal-mcp nanite metahuman gasp pcg sequencer stat unit",
+        "query_rewrites": [],
+        "reason": "matched",
+        "runner_up_score": 3.083509436106107,
+        "search_query": "unreal-mcp nanite metahuman gasp pcg sequencer stat unit",
+        "token_coverage": 1.0,
+        "top_score": 23.198904953650448
+      },
+      "expectedRoute": null,
+      "grades": [
+        2,
+        0,
+        1
+      ],
+      "id": "domain-3d-unreal-mcp-paraphrase",
+      "route": "3d",
+      "scores": {
+        "mrr3": 1.0,
+        "ndcg3": 0.9639404333166532,
+        "p1": 1.0,
+        "p3": 0.6666666666666666
+      }
+    },
+    {
       "falsePositiveTargets": [],
       "falsePositives": 0,
       "id": "negative-gibberish-alpha",
-      "negativeChecks": 40
+      "negativeChecks": 41
     },
     {
       "falsePositiveTargets": [],
       "falsePositives": 0,
       "id": "negative-gibberish-numeric",
-      "negativeChecks": 40
+      "negativeChecks": 41
     },
     {
       "falsePositiveTargets": [],
       "falsePositives": 0,
       "id": "negative-geography-fact",
-      "negativeChecks": 40
+      "negativeChecks": 41
     },
     {
       "falsePositiveTargets": [
@@ -3464,19 +3530,19 @@
       ],
       "falsePositives": 4,
       "id": "negative-math-proof",
-      "negativeChecks": 40
+      "negativeChecks": 41
     },
     {
       "falsePositiveTargets": [],
       "falsePositives": 0,
       "id": "negative-cooking",
-      "negativeChecks": 40
+      "negativeChecks": 41
     },
     {
       "falsePositiveTargets": [],
       "falsePositives": 0,
       "id": "negative-biology",
-      "negativeChecks": 40
+      "negativeChecks": 41
     },
     {
       "actual": {
@@ -3678,19 +3744,20 @@
   ],
   "metrics": {
     "designSystemCoherence": 1.0,
-    "mrrAt3": 0.8901515151515151,
-    "ndcgAt3": 0.8728148621855065,
-    "negativeAbstention": 0.9833333333333333,
-    "precisionAt1": 0.8409090909090909,
-    "precisionAt3": 0.4090909090909091,
+    "mrrAt3": 0.8925925925925925,
+    "ndcgAt3": 0.8733098106974421,
+    "negativeAbstention": 0.983739837398374,
+    "precisionAt1": 0.8444444444444444,
+    "precisionAt3": 0.4111111111111111,
     "routingAccuracy": 1.0,
     "typoRecoveryAt3": 1.0
   },
-  "oracleFingerprint": "37fc3792309858cb726ab43a0bdf6f90d81014276f92ef0f48a734e1ca764af3",
-  "runtimeFingerprint": "7d7cbb4c5ea6fe456b8b9cfa4128c85c586977bcd61c0a60e0e98d2e365b914e",
+  "oracleFingerprint": "699ad89f9a424acfaa8daa8e0d298ef3224a796e4fcf10436cf6f551f07b22e5",
+  "runtimeFingerprint": "b8a318bff7985521751c38f1ec96837a71795121254df18842c1eec679757243",
   "samples": {
-    "cases": 102,
+    "cases": 104,
     "designSystem": 8,
+    "domain:3d": 2,
     "domain:chart": 2,
     "domain:color": 2,
     "domain:economy": 2,
@@ -3708,8 +3775,8 @@
     "domain:typography": 2,
     "domain:ux": 2,
     "domain:web": 2,
-    "negativeChecks": 240,
-    "retrieval": 88,
+    "negativeChecks": 246,
+    "retrieval": 90,
     "routing": 8,
     "stack:angular": 2,
     "stack:astro": 2,
@@ -3741,19 +3808,19 @@
     "calibration": {
       "metrics": {
         "designSystemCoherence": 1.0,
-        "mrrAt3": 0.9407407407407408,
-        "ndcgAt3": 0.9206272694393807,
+        "mrrAt3": 0.9420289855072465,
+        "ndcgAt3": 0.9185752561282758,
         "negativeAbstention": 1.0,
-        "precisionAt1": 0.9111111111111111,
-        "precisionAt3": 0.4222222222222222,
+        "precisionAt1": 0.9130434782608695,
+        "precisionAt3": 0.42028985507246375,
         "routingAccuracy": 1.0,
         "typoRecoveryAt3": 0.0
       },
       "samples": {
-        "cases": 52,
+        "cases": 53,
         "designSystem": 4,
-        "negativeChecks": 120,
-        "retrieval": 45,
+        "negativeChecks": 123,
+        "retrieval": 46,
         "routing": 5,
         "typo": 0
       }
@@ -3761,19 +3828,19 @@
     "held_out": {
       "metrics": {
         "designSystemCoherence": 1.0,
-        "mrrAt3": 0.8372093023255814,
-        "ndcgAt3": 0.8227786220361033,
-        "negativeAbstention": 0.9666666666666667,
-        "precisionAt1": 0.7674418604651163,
-        "precisionAt3": 0.3953488372093023,
+        "mrrAt3": 0.8409090909090909,
+        "ndcgAt3": 0.8259868450197522,
+        "negativeAbstention": 0.967479674796748,
+        "precisionAt1": 0.7727272727272727,
+        "precisionAt3": 0.40151515151515144,
         "routingAccuracy": 1.0,
         "typoRecoveryAt3": 1.0
       },
       "samples": {
-        "cases": 50,
+        "cases": 51,
         "designSystem": 4,
-        "negativeChecks": 120,
-        "retrieval": 43,
+        "negativeChecks": 123,
+        "retrieval": 44,
         "routing": 3,
         "typo": 5
       }

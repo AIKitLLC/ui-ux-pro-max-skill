@@ -211,6 +211,8 @@ python3 {{SCRIPT_PATH}} "<keyword>" --domain <domain> [-n <max_results>]
 | Game Economy Mechanics | `economy` | `"gold sinks dynamic pricing" --domain economy` |
 | Game Polish / Premium Feel | `polish` | `"buttons with weight animate reward" --domain polish` |
 | Game Design Maps | `maps` | `"system index branching timeline interaction matrix" --domain maps` |
+| Realistic 3D Studio Prompting | `3d` | `"45-second 4k webgpu render harness unreal-mcp" --domain 3d` |
+| Category search (Level 1 taxonomy) | `--category` | `"webgpu render harness" --category motion-3d` |
 | RTL compatibility | `style`, `product` | `"dashboard" --domain style --rtl=full` |
 
 ### Step 4: Stack Guidelines
@@ -252,6 +254,11 @@ python3 {{SCRIPT_PATH}} "virtualized list" --stack react-native
 | `economy` | Game Economy Mechanics for games and non-game products | gold sinks, dynamic pricing, currency faucets, item durability, inflation control |
 | `polish` | Game Polish / Premium Feel tricks for AI-built games and web/app UIs | style bible, purple gradient, buttons with weight, contact shadows, animate the reward |
 | `maps` | Game Design Maps — 19 one-page mapping guides for systems, progression, loops, economy, and cold-read audits | system index, branching timeline, interaction matrix, production chain, cold read |
+| `3d` | Realistic 3D Studio Prompting — 9-step roadmap + 3 prompt-pack techniques across Three.js WebGPU, Blender MCP, Unreal 5.9 MCP, and C++ | webgpu render harness, abandoned swimming pool gi, unreal-mcp, blender clay, c++ path tracer |
+
+### Level 1 Skill Categories (`--category`)
+
+`product-strategy`, `visual-design`, `ux-accessibility`, `motion-3d`, `game-design`, `engineering-stacks` (browse with `--list-categories` or search across a category with `"<query>" --category <name>`).
 
 ### Available Stacks
 

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "status": "provisional-baseline-regression-gate",
   "baselineRevision": "97eb2a2",
-  "runtimeFingerprint": "7d7cbb4c5ea6fe456b8b9cfa4128c85c586977bcd61c0a60e0e98d2e365b914e",
-  "oracleFingerprint": "37fc3792309858cb726ab43a0bdf6f90d81014276f92ef0f48a734e1ca764af3",
+  "runtimeFingerprint": "b8a318bff7985521751c38f1ec96837a71795121254df18842c1eec679757243",
+  "oracleFingerprint": "699ad89f9a424acfaa8daa8e0d298ef3224a796e4fcf10436cf6f551f07b22e5",
   "approvingMaintainer": "repository maintainer approved Phase 1 testing checkpoint; second judgment review remains required before final-target promotion",
   "units": "All metrics are ratios in [0,1]. Precision treats missing ranks as non-relevant. Negative abstention is measured across the hard-negative by domain/stack cross-product.",
   "splitPolicy": {
@@ -69,7 +69,8 @@
     "domain:psychology": 2,
     "domain:economy": 2,
     "domain:polish": 2,
-    "domain:maps": 2
+    "domain:maps": 2,
+    "domain:3d": 2
   },
   "splits": {
     "calibration": {

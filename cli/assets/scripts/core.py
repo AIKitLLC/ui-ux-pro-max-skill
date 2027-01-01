@@ -6,6 +6,7 @@ UI/UX Pro Max Core - BM25 search engine for UI/UX style guides
 
 import csv
 import difflib
+import json
 import re
 from pathlib import Path
 from math import log
@@ -110,6 +111,11 @@ CSV_CONFIG = {
         "file": "game-design-maps.csv",
         "search_cols": ["Map ID", "Map Name", "Maps What", "Keywords"],
         "output_cols": ["Map ID", "Map Name", "Guide", "Maps What", "Keywords", "Guide Summary", "One-Page Layout", "How To Fill It In", "Questions & Surprises", "AI Prompt", "Common Mistake", "Product Application (Synthesis)", "Related Game Tactics", "Related Psychology Principles", "Related Economy Mechanics", "Related Polish Tricks", "Source"]
+    },
+    "3d": {
+        "file": "realistic-3d-prompting.csv",
+        "search_cols": ["Step ID", "Step Name", "Roadmap Stage", "Stack", "Keywords"],
+        "output_cols": ["Step ID", "Step Name", "Roadmap Stage", "Stack", "Keywords", "What It Does", "Tool Choice & Rules", "Verbatim Prompt Template", "Improvement Loop", "Common Mistake", "Workflow Adaptation (Synthesis)", "Related Polish Tricks", "Related Game Maps", "Related Economy Mechanics", "Related Game Tactics", "Source"]
     }
 }
 
@@ -125,7 +131,9 @@ UNTRUNCATED_COLS = {
     "Ethical Guardrail (Synthesis)", "AI Prompt",
     "Implementation Recipe (Synthesis)", "Web & App UI Adaptation (Synthesis)",
     "Guide Summary", "One-Page Layout", "How To Fill It In",
-    "Questions & Surprises",
+    "Questions & Surprises", "What It Does", "Tool Choice & Rules",
+    "Verbatim Prompt Template", "Improvement Loop",
+    "Workflow Adaptation (Synthesis)",
 }
 
 STACK_CONFIG = {
@@ -929,7 +937,8 @@ def _domain_keywords():
         "psychology": ["social proof", "price anchoring", "anchoring", "hick's law", "loss aversion", "zeigarnik", "decoy effect", "endowment effect", "progressive disclosure", "peak-end", "paradox of choice", "framing effect", "labor illusion", "ikea effect", "von restorff", "default bias", "reciprocity", "goal-gradient", "cognitive fluency", "scarcity", "foot-in-the-door", "psychology principle", "product psychology", "habit"],
         "economy": ["game economy", "gold sink", "gold sinks", "currency sink", "currency faucet", "currency faucets", "dynamic pricing", "resource scarcity", "item durability", "crafting loop", "crafting loops", "merchant restocking", "inflation control", "endgame economy", "economy mechanic", "economy mechanics", "faucet", "sinks", "durability", "restocking", "inflation"],
         "polish": ["game polish", "premium feel", "game feel", "ai game", "style bible", "one style everywhere", "purple gradient", "kill the purple gradient", "buttons with weight", "press weight", "sound before polish", "real fonts", "empty space", "one hero color", "contact shadow", "contact shadows", "shadows ground", "animate the reward", "count-up", "teach in 3 seconds", "ghost finger", "cut half the features", "strangers playtest", "playtest", "juice"],
-        "maps": ["game design map", "game design maps", "one-page game design", "one-pager", "stone librande", "index the game systems", "system index", "anatomy of a game one-pager", "branching timeline", "player progression", "which picture fits", "paper sketch to a screen", "inventory wireframe", "feedback loop", "loop that changes", "entrance and exit", "quest flowchart", "mission on the map", "time under the terrain", "time and space", "possible futures", "storyboard the change", "fair attack", "frame strip", "production chain", "roster matrix", "interaction matrix", "missing interaction rules", "thresholds and branches", "when a grid gets too big", "give each system its own page", "without narrating", "cold read"]
+        "maps": ["game design map", "game design maps", "one-page game design", "one-pager", "stone librande", "index the game systems", "system index", "anatomy of a game one-pager", "branching timeline", "player progression", "which picture fits", "paper sketch to a screen", "inventory wireframe", "feedback loop", "loop that changes", "entrance and exit", "quest flowchart", "mission on the map", "time under the terrain", "time and space", "possible futures", "storyboard the change", "fair attack", "frame strip", "production chain", "roster matrix", "interaction matrix", "missing interaction rules", "thresholds and branches", "when a grid gets too big", "give each system its own page", "without narrating", "cold read"],
+        "3d": ["3d studio", "realistic 3d", "3d prompting", "blender mcp", "unreal mcp", "unreal-mcp", "unreal engine 5.9", "webgpu", "tsl", "path tracer", "bvh", "global illumination", "hdr gi", "render harness", "clay render", "wireframe clay", "cg giveaway", "cg tell", "metahuman", "nanite", "lumen", "tripo", "higgsfield", "body camera", "abandoned swimming pool", "cpp-3d-styles", "deterministic replay", "120 hz", "astra 3d", "location scout brief", "persistent mode", "continuous-shot 3d"]
     }
     _DOMAIN_KEYWORDS_SIGNATURE = signature
     return _DOMAIN_KEYWORDS
@@ -968,7 +977,7 @@ def _rewrite_query_for_domain(query, domain, index):
 _DOMAIN_TIEBREAK_ORDER = [
     "ux", "product", "style", "color", "typography", "google-fonts",
     "chart", "landing", "icons", "gsap", "react", "web", "tactics", "psychology",
-    "economy", "polish", "maps",
+    "economy", "polish", "maps", "3d",
 ]
 _DOMAIN_TIEBREAK_RANK = {
     domain: rank for rank, domain in enumerate(_DOMAIN_TIEBREAK_ORDER)
@@ -1384,3 +1393,108 @@ def search_stack(query, stack, max_results=MAX_RESULTS, diagnostics=False):
     if diagnostics:
         out["diagnostics"] = diagnostic
     return out
+
+
+# ============ MULTI-LEVEL SKILL TAXONOMY ============
+TAXONOMY_FILE = "taxonomy.json"
+_taxonomy_cache = {}  # filepath -> (signature, payload)
+
+
+def load_taxonomy():
+    """Load the multi-level skill taxonomy (Level 0 -> Level 1 -> Level 2 -> Level 3)."""
+    filepath = DATA_DIR / TAXONOMY_FILE
+    if not filepath.exists():
+        raise FileNotFoundError(f"Taxonomy file not found: {filepath}")
+    signature = _file_signature(filepath)
+    cached = _taxonomy_cache.get(filepath)
+    if cached and cached[0] == signature:
+        return cached[1]
+    payload = json.loads(filepath.read_text(encoding="utf-8"))
+    _taxonomy_cache[filepath] = (signature, payload)
+    return payload
+
+
+def list_categories():
+    """Return all Level 1 skill categories with Level 0 stages and Level 2/3 summaries."""
+    try:
+        taxonomy = load_taxonomy()
+    except (FileNotFoundError, OSError, json.JSONDecodeError) as exc:
+        return {"error": str(exc)}
+    return {
+        "schemaVersion": taxonomy.get("schemaVersion", 1),
+        "levels": taxonomy.get("levels", {}),
+        "workflow_stages": taxonomy.get("workflow_stages", []),
+        "categories": taxonomy.get("categories", []),
+        "domain_count": len(CSV_CONFIG),
+        "stack_count": len(STACK_CONFIG),
+    }
+
+
+def _available_categories():
+    try:
+        return [cat["id"] for cat in load_taxonomy().get("categories", [])]
+    except (FileNotFoundError, OSError, json.JSONDecodeError, KeyError):
+        return []
+
+
+AVAILABLE_CATEGORIES = _available_categories()
+
+
+def get_category(category_id):
+    """Return one Level 1 category definition along with its Level 0 stage metadata."""
+    try:
+        taxonomy = load_taxonomy()
+    except (FileNotFoundError, OSError, json.JSONDecodeError) as exc:
+        return {"error": str(exc)}
+    categories = taxonomy.get("categories", [])
+    match = next((cat for cat in categories if cat.get("id") == category_id), None)
+    if match is None:
+        valid = ", ".join(cat.get("id", "") for cat in categories)
+        return {"error": f"Unknown category: {category_id}. Available: {valid}"}
+    stages_by_id = {stage["id"]: stage for stage in taxonomy.get("workflow_stages", [])}
+    return {
+        "mode": "category_info",
+        "category": match["id"],
+        "category_name": match["name"],
+        "description": match.get("description", ""),
+        "when_to_use": match.get("when_to_use", ""),
+        "workflow_stages": [
+            stages_by_id[stage_id]
+            for stage_id in match.get("workflow_stages", [])
+            if stage_id in stages_by_id
+        ],
+        "domains": match.get("domains", []),
+        "stacks": match.get("stacks", []),
+    }
+
+
+def search_category(query, category_id, max_results=MAX_RESULTS, diagnostics=False):
+    """Search every Level 2 domain belonging to a Level 1 skill category."""
+    if not _valid_max_results(max_results):
+        return {"error": "max_results must be an integer from 1 to 20", "category": category_id}
+    info = get_category(category_id)
+    if info.get("error"):
+        return info
+
+    domain_entries = info.get("domains", [])
+    domain_results = []
+    total_matches = 0
+    for entry in domain_entries:
+        domain_id = entry["id"]
+        if domain_id not in CSV_CONFIG:
+            continue
+        res = search(query, domain=domain_id, max_results=max_results, diagnostics=diagnostics)
+        domain_results.append(res)
+        total_matches += res.get("count", 0)
+
+    return {
+        "mode": "category_search",
+        "category": info["category"],
+        "category_name": info["category_name"],
+        "workflow_stages": [stage["id"] for stage in info.get("workflow_stages", [])],
+        "query": query,
+        "domains_searched": [entry["id"] for entry in domain_entries if entry["id"] in CSV_CONFIG],
+        "available_stacks": [stack["id"] for stack in info.get("stacks", [])],
+        "count": total_matches,
+        "domain_results": domain_results,
+    }
