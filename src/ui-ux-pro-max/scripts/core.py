@@ -95,6 +95,11 @@ CSV_CONFIG = {
         "file": "product-psychology-principles.csv",
         "search_cols": ["Principle ID", "Principle Name", "Keywords", "Example Product"],
         "output_cols": ["Principle ID", "Principle Name", "Example Product", "Slide", "Keywords", "Slide Summary", "Product Framing", "Game Application", "Product Application", "UI/UX Hints", "Ethical Guardrail", "How To Build", "Common Mistake", "Related Game Tactic", "Source"]
+    },
+    "economy": {
+        "file": "game-economy-mechanics.csv",
+        "search_cols": ["Mechanic ID", "Mechanic Name", "Keywords"],
+        "output_cols": ["Mechanic ID", "Mechanic Name", "Slide", "Keywords", "Slide Summary", "Slide Framing", "Slide Example", "Why It Works (Synthesis)", "Product Application (Synthesis)", "UI/UX Hints (Synthesis)", "Ethical Guardrail (Synthesis)", "How To Build", "Common Mistake", "Related Game Tactics", "Related Psychology Principles", "Source"]
     }
 }
 
@@ -105,6 +110,9 @@ UNTRUNCATED_COLS = {
     "Implementation Checklist", "Design System Variables", "CSS Import",
     "Tailwind Config", "GSAP Snippet", "Game Framing", "Product Application",
     "UI/UX Hints", "Ethical Guardrail", "Product Framing", "Game Application",
+    "Slide Framing", "Slide Example", "Why It Works (Synthesis)",
+    "Product Application (Synthesis)", "UI/UX Hints (Synthesis)",
+    "Ethical Guardrail (Synthesis)",
 }
 
 STACK_CONFIG = {
@@ -905,7 +913,8 @@ def _domain_keywords():
         "react": ["react", "next.js", "nextjs", "suspense", "memo", "usecallback", "useeffect", "rerender", "bundle", "waterfall", "barrel", "dynamic import", "rsc", "server component"],
         "web": ["aria", "focus", "outline", "semantic", "virtualize", "autocomplete", "form", "input type", "preconnect", "drag reorder", "single pointer", "touch target", "native accessibility"],
         "tactics": ["win streak", "daily streak", "product tactic", "game tactic", "retention", "streak", "onboarding"],
-        "psychology": ["social proof", "price anchoring", "anchoring", "hick's law", "loss aversion", "zeigarnik", "decoy effect", "endowment effect", "progressive disclosure", "peak-end", "paradox of choice", "framing effect", "labor illusion", "ikea effect", "von restorff", "default bias", "reciprocity", "goal-gradient", "cognitive fluency", "scarcity", "foot-in-the-door", "psychology principle", "product psychology", "habit"]
+        "psychology": ["social proof", "price anchoring", "anchoring", "hick's law", "loss aversion", "zeigarnik", "decoy effect", "endowment effect", "progressive disclosure", "peak-end", "paradox of choice", "framing effect", "labor illusion", "ikea effect", "von restorff", "default bias", "reciprocity", "goal-gradient", "cognitive fluency", "scarcity", "foot-in-the-door", "psychology principle", "product psychology", "habit"],
+        "economy": ["game economy", "gold sink", "gold sinks", "currency sink", "currency faucet", "currency faucets", "dynamic pricing", "resource scarcity", "item durability", "crafting loop", "crafting loops", "merchant restocking", "inflation control", "endgame economy", "economy mechanic", "economy mechanics", "faucet", "sinks", "durability", "restocking", "inflation"]
     }
     _DOMAIN_KEYWORDS_SIGNATURE = signature
     return _DOMAIN_KEYWORDS
@@ -944,6 +953,7 @@ def _rewrite_query_for_domain(query, domain, index):
 _DOMAIN_TIEBREAK_ORDER = [
     "ux", "product", "style", "color", "typography", "google-fonts",
     "chart", "landing", "icons", "gsap", "react", "web", "tactics", "psychology",
+    "economy",
 ]
 _DOMAIN_TIEBREAK_RANK = {
     domain: rank for rank, domain in enumerate(_DOMAIN_TIEBREAK_ORDER)

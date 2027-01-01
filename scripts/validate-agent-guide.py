@@ -21,6 +21,7 @@ README_ZH = ROOT / "README.zh.md"
 DOMAINS = {
     "product", "style", "typography", "color", "landing", "chart", "ux",
     "gsap", "react", "web", "icons", "google-fonts", "tactics", "psychology",
+    "economy",
 }
 FLAGS = {
     "--domain", "-d", "--stack", "-s", "--max-results", "-n", "--json",

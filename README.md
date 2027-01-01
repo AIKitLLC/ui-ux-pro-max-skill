@@ -205,6 +205,7 @@ Each rule includes:
 - **194 Reasoning Rules** - Industry-specific design system generation (NEW in v2.0)
 - **20 Product & Game Tactics** - Engagement and retention patterns transcribed from Jacob Rodri's mobile-game tactics, framed for games and for SaaS, consumer apps, dev tools, and content sites. Search with `--domain tactics`. Source: [@jacobrodri_](https://x.com/jacobrodri_/status/2138278370404094235).
 - **20 Product Psychology Principles** - Psychological principles transcribed from Abdrazak's product slides, framed for games and for SaaS, consumer apps, dev tools, and content sites. Search with `--domain psychology`. Source: [@Abdraza33602160](https://x.com/Abdraza33602160/status/2138402020180582413).
+- **10 Game Economy Mechanics** - Game economy field notes transcribed from @Jessica74087045's slides, with synthesized applications for SaaS, consumer apps, creator tools, e-commerce, and playable ads plus cross-links to `tactics` and `psychology`. Search with `--domain economy`. See [Game Economy Mechanics](docs/game-economy-mechanics.md). Source: [@Jessica74087045](https://x.com/Jessica74087045/status/2138790991289028750).
 
 ### Resilient Text and Compact UI
 
@@ -490,6 +491,7 @@ python3 .claude/skills/ui-ux-pro-max/scripts/search.py "badge chip label wraps t
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "rapid chip animation interrupted" --domain ux
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "win streak retention" --domain tactics
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "social proof anchoring" --domain psychology
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "gold sinks dynamic pricing" --domain economy
 
 # RTL / Arabic, Hebrew, Persian interfaces (style and product domains)
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "dashboard" --domain style --rtl=full

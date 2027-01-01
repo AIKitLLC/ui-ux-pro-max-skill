@@ -22,7 +22,8 @@
       "web",
       "google-fonts",
       "tactics",
-      "psychology"
+      "psychology",
+      "economy"
     ],
     "stacks": [
       "react",
@@ -1921,6 +1922,58 @@
         "domain-positive"
       ],
       "notes": "Price Anchoring principle named on the Apple slide."
+    },
+    {
+      "id": "domain-economy-gold-sinks",
+      "split": "calibration",
+      "mode": "domain",
+      "query": "gold sinks currency repair cost",
+      "domain": "economy",
+      "judgments": [
+        {
+          "identity": {
+            "Mechanic Name": "Gold Sinks"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Mechanic Name": "Item Durability"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "exact-intent",
+        "domain-positive"
+      ],
+      "notes": "Gold Sinks mechanic from Field Note 01."
+    },
+    {
+      "id": "domain-economy-dynamic-pricing-paraphrase",
+      "split": "held_out",
+      "mode": "domain",
+      "query": "dynamic pricing shortage supply shop",
+      "domain": "economy",
+      "judgments": [
+        {
+          "identity": {
+            "Mechanic Name": "Dynamic Pricing"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Mechanic Name": "Merchant Restocking"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "paraphrase",
+        "domain-positive"
+      ],
+      "notes": "Dynamic Pricing mechanic from Field Note 02."
     },
     {
       "id": "negative-gibberish-alpha",

@@ -5,7 +5,7 @@ description: "UI/UX design intelligence for web, mobile, and desktop. This skill
 
 # UI/UX Pro Max - Design Intelligence
 
-Searchable local UI/UX guidance: 80 searchable styles (51 active), 194 product palettes and exact reasoning profiles, 74 font pairings, 141 UX guidelines, 105 curated icons, 20 GSAP presets, 25 chart types, 23 technology stacks, 20 Product & Game Tactics, and 20 Product Psychology Principles.
+Searchable local UI/UX guidance: 80 searchable styles (51 active), 194 product palettes and exact reasoning profiles, 74 font pairings, 141 UX guidelines, 105 curated icons, 20 GSAP presets, 25 chart types, 23 technology stacks, 20 Product & Game Tactics, 20 Product Psychology Principles, and 10 Game Economy Mechanics.
 
 ## When to Apply
 
@@ -183,6 +183,7 @@ python scripts/search.py "<keyword>" --domain <domain> [-n <max_results>]
 | App/native interface guidelines | `web` | `"accessibilityLabel touch safe-areas" --domain web` |
 | Product & Game Tactics | `tactics` | `"win streak retention" --domain tactics` |
 | Product Psychology Principles | `psychology` | `"social proof anchoring" --domain psychology` |
+| Game Economy Mechanics | `economy` | `"gold sinks dynamic pricing" --domain economy` |
 | RTL compatibility | `style`, `product` | `"dashboard" --domain style --rtl=full` |
 
 Domain is auto-detected from the query if `--domain` is omitted — but auto-detection can misroute overlapping terms (e.g. "font" matches both `typography` and `google-fonts`). If results look off-topic, pass `--domain` explicitly.
