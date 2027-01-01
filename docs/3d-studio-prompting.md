@@ -122,3 +122,9 @@ ModelContextProtocol.GenerateClientConfig Codex
 # or add it by hand from your terminal
 codex mcp add unreal-mcp --url http://127.0.0.1:8000/mcp
 ```
+
+## Community references
+
+- **"[Share] File Prompt nâng cấp đồ họa game AI lên chuẩn AAA"** — Facebook group *Vibe Code kiếm cơm* ([post](https://www.facebook.com/groups/1385451906420187/posts/1725365999095441/)). Shared prompt file for upgrading AI-vibe-coded game visuals (Three.js, Unity, Godot) that look "plastic" / lack depth to AAA quality. The file itself is behind the group login and was not ingested; this domain (`--domain 3d`) plus `--domain polish` already cover the same problem.
+  - Keywords: `AAA graphics`, `plastic look`, `nhựa`, `thiếu chiều sâu`, `depth`, `Three.js`, `Unity`, `Godot`, `vibe-code game`, `visual upgrade`.
+  - Related entries: `3d` → Camera, Scale, Lighting & Material Discipline; Render-Look-Fix Harness. `polish` → Shadows Ground It, One Style Everywhere, Real Fonts.

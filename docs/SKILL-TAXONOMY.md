@@ -174,3 +174,11 @@ Beyond the core `ui-ux-pro-max` orchestrator skill (which hosts the 18 domains a
 - `banner-design` → maps to **Visual Design** (marketing heroes, social/display/print banners)
 - `slides` → maps to **Product & Strategy** & **Visual Design** (HTML + Chart.js pitch decks)
 - `design` → cross-cutting creative generation (logos, CIP mockups, SVG icons, social assets)
+
+## Community keyword index
+
+| Keyword cluster | Level 1 category | Domains |
+|---|---|---|
+| AAA game graphics upgrade, "plastic"/"nhựa" look, lack of depth, Three.js / Unity / Godot visuals | `motion-3d`, `game-design` | `3d`, `polish` |
+
+Source: Facebook group *Vibe Code kiếm cơm* — "[Share] File Prompt nâng cấp đồ họa game AI lên chuẩn AAA" ([post](https://www.facebook.com/groups/1385451906420187/posts/1725365999095441/)).
