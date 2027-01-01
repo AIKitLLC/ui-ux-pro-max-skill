@@ -10,7 +10,7 @@ Each row keeps the original game framing from the slide, then adds a non-game pr
 
 Data file: `src/ui-ux-pro-max/data/product-game-tactics.csv`
 
-Companion catalogs: [Product Psychology Principles](product-psychology-principles.md) (`--domain psychology`), [Game Economy Mechanics](game-economy-mechanics.md) (`--domain economy`), [Game Polish / Premium Feel](game-polish-feel.md) (`--domain polish`), and [Game Design Maps](game-design-maps.md) (`--domain maps`). The catalogs stay separate so each source remains distinguishable.
+Companion catalogs: [Product Psychology Principles](product-psychology-principles.md) (`--domain psychology`), [Game Economy Mechanics](game-economy-mechanics.md) (`--domain economy`), [Game Polish / Premium Feel](game-polish-feel.md) (`--domain polish`), [Game Design Maps](game-design-maps.md) (`--domain maps`), and [Realistic 3D Studio Prompting](3d-studio-prompting.md) (`--domain 3d`). See [Skill Taxonomy](SKILL-TAXONOMY.md) for the full multi-level map. The catalogs stay separate so each source remains distinguishable.
 
 ## Search
 

@@ -30,6 +30,15 @@ python3 src/ui-ux-pro-max/scripts/search.py "<query>" --domain <domain> [-n <max
 - `economy` - Game Economy Mechanics: 10 game economy field notes, framed for games and for non-game products (SaaS, apps, creator tools, e-commerce, playable ads)
 - `polish` - Game Polish / Premium Feel: 12 tricks ("Why AI Games Look Cheap") for AI-built games and web/app UIs, with verbatim AI prompts and synthesized implementation recipes
 - `maps` - Game Design Maps: 19 illustrated one-page game design mapping guides (David Norman, method by Stone Librande) for indexing systems, progression, loops, pacing, economy chains, interaction matrices, and cold-read audits, with verbatim AI prompts and synthesized product applications
+- `3d` - Realistic 3D Studio Prompting: 9-step roadmap + 3 prompt-pack techniques (`@0xMovez`) across Three.js + WebGPU + TSL, Blender 5.2 MCP, Unreal Engine 5.9 MCP, fal/Higgsfield/Tripo, and engine-free C++17 path tracing, with verbatim prompts and render-look-fix critique loops
+
+**Multi-level skill taxonomy (optional):**
+```bash
+python3 src/ui-ux-pro-max/scripts/search.py --list-categories [--json]
+python3 src/ui-ux-pro-max/scripts/search.py --category product-strategy|visual-design|ux-accessibility|motion-3d|game-design|engineering-stacks
+python3 src/ui-ux-pro-max/scripts/search.py "<query>" --category motion-3d [-n <max_results>]
+```
+All 18 domains and 23 stacks are organized into Level 0 workflow stages → Level 1 categories → Level 2 domains/stacks → Level 3 entry groups in `src/ui-ux-pro-max/data/taxonomy.json` and `docs/SKILL-TAXONOMY.md`.
 
 **Design dials (optional, only with `--design-system`):**
 ```bash

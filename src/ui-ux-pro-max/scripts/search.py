@@ -2,16 +2,19 @@
 # -*- coding: utf-8 -*-
 """
 UI/UX Pro Max Search - BM25 search engine for UI/UX style guides
-Usage: python search.py "<query>" [--domain <domain>] [--stack <stack>] [--max-results 3]
+Usage: python search.py "<query>" [--domain <domain>] [--stack <stack>] [--category <category>] [--max-results 3]
+       python search.py --list-categories [--json]
+       python search.py --category <category> [--json]
        python search.py "<query>" --design-system [-p "Project Name"]
        python search.py "<query>" --design-system --tokens dtcg|css
        python search.py "<query>" --design-system --persist [-p "Project Name"] --output-dir "<project-root>" [--page "dashboard"]
        python search.py "<query>" --design-system --persist --preview [-p "Project Name"] --output-dir "<project-root>"
        python search.py "<query>" --design-system --variance 8 --motion 9 --density 7
 
-Domains: style, color, chart, landing, product, ux, typography, google-fonts, icons, gsap, react, web, tactics, psychology, economy, polish, maps
+Domains: style, color, chart, landing, product, ux, typography, google-fonts, icons, gsap, react, web, tactics, psychology, economy, polish, maps, 3d
+Categories: product-strategy, visual-design, ux-accessibility, motion-3d, game-design, engineering-stacks
 Stacks: react, nextjs, vue, svelte, astro, swiftui, react-native, flutter, nuxtjs, nuxt-ui,
-        html-tailwind, shadcn, jetpack-compose, threejs, angular, laravel
+        html-tailwind, shadcn, jetpack-compose, threejs, angular, laravel, javafx, wpf, winui, avalonia, uno, uwp, pyside6-qss
 
 Design dials (1-10, only with --design-system):
   --variance   DESIGN_VARIANCE: 1=centered/minimal, 10=bold/asymmetric
@@ -49,7 +52,19 @@ import io
 # modules explicitly so `python <path>/search.py` works in those environments.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from core import CSV_CONFIG, AVAILABLE_STACKS, MAX_RESULTS, RTL_LEVEL_CHOICES, UNTRUNCATED_COLS, search, search_stack
+from core import (
+    AVAILABLE_CATEGORIES,
+    AVAILABLE_STACKS,
+    CSV_CONFIG,
+    MAX_RESULTS,
+    RTL_LEVEL_CHOICES,
+    UNTRUNCATED_COLS,
+    get_category,
+    list_categories,
+    search,
+    search_category,
+    search_stack,
+)
 from design_system import DataFileError, generate_design_system
 
 # Force UTF-8 for stdout/stderr to handle emojis on Windows (cp1252 default)
@@ -125,6 +140,98 @@ def format_output(result, full=False):
     return "\n".join(output)
 
 
+def format_taxonomy_output(payload):
+    """Format the full multi-level skill taxonomy (Level 0 -> Level 3)."""
+    if "error" in payload:
+        return f"Error: {payload['error']}"
+    output = [
+        "## UI Pro Max Skill Taxonomy",
+        f"**Coverage:** {payload['domain_count']} domains | {payload['stack_count']} stacks | "
+        f"{len(payload['categories'])} Level 1 categories | {len(payload['workflow_stages'])} Level 0 workflow stages\n",
+        "### Level 0 · Master Workflow Stages",
+    ]
+    for stage in payload.get("workflow_stages", []):
+        domains = ", ".join(stage.get("primary_domains", []))
+        output.append(f"- **{stage['order']}. {stage['name']} (`{stage['id']}`)** — {stage['description']} (Domains: `{domains}`)")
+    output.append("\n### Level 1 · Skill Categories -> Level 2 Domains & Stacks")
+    for cat in payload.get("categories", []):
+        domains = ", ".join(d["id"] for d in cat.get("domains", []))
+        stacks = ", ".join(s["id"] for s in cat.get("stacks", []))
+        stages = ", ".join(cat.get("workflow_stages", []))
+        output.append(f"\n#### {cat['name']} (`--category {cat['id']}`)")
+        output.append(f"- **Level 0 Stages:** {stages}")
+        output.append(f"- **When to Use:** {cat.get('when_to_use', '')}")
+        if domains:
+            output.append(f"- **Level 2 Domains:** {domains}")
+        if stacks:
+            output.append(f"- **Level 2 Stacks:** {stacks}")
+        for dom in cat.get("domains", []):
+            groups = "; ".join(dom.get("entry_groups", []))
+            output.append(f"  - `{dom['id']}` ({dom['name']}): {groups}")
+    return "\n".join(output)
+
+
+def format_category_info_output(info):
+    """Format a single Level 1 category's Level 0/2/3 breakdown."""
+    if "error" in info:
+        return f"Error: {info['error']}"
+    stages = ", ".join(f"{s['order']}. {s['name']}" for s in info.get("workflow_stages", []))
+    output = [
+        f"## Category: {info['category_name']} (`{info['category']}`)",
+        f"**Level 0 Stages:** {stages}",
+        f"**Description:** {info.get('description', '')}",
+        f"**When to Use:** {info.get('when_to_use', '')}\n",
+    ]
+    if info.get("domains"):
+        output.append("### Level 2 Domains & Level 3 Entry Groups")
+        for dom in info["domains"]:
+            output.append(f"- **`{dom['id']}` — {dom['name']}** (`{dom['file']}`)")
+            output.append(f"  - Entry Groups: {'; '.join(dom.get('entry_groups', []))}")
+            output.append(f"  - Tags: {', '.join(dom.get('tags', []))}")
+    if info.get("stacks"):
+        output.append("\n### Level 2 Technology Stacks")
+        by_eco = {}
+        for stack in info["stacks"]:
+            by_eco.setdefault(stack.get("ecosystem", "Other"), []).append(stack["id"])
+        for eco, ids in by_eco.items():
+            output.append(f"- **{eco}:** {', '.join(ids)}")
+    return "\n".join(output)
+
+
+def format_category_search_output(result, full=False):
+    """Format multi-domain search results within one Level 1 category."""
+    if "error" in result:
+        return f"Error: {result['error']}"
+    output = [
+        "## UI Pro Max Category Search Results",
+        f"**Category:** {result['category_name']} (`{result['category']}`) | **Query:** {result['query']}",
+        f"**Domains Searched:** {', '.join(result['domains_searched'])} | **Total Found:** {result['count']} results\n",
+    ]
+    if result.get("available_stacks"):
+        output.append(
+            f"**Related Stacks (query separately with `--stack`):** {', '.join(result['available_stacks'])}\n"
+        )
+    if result["count"] == 0:
+        output.append(
+            "No matches across domains in this category. Retry with broader keywords "
+            "or query an explicit `--domain` / `--stack`."
+        )
+        return "\n".join(output)
+    for dom_result in result.get("domain_results", []):
+        if dom_result.get("count", 0) == 0:
+            continue
+        output.append(f"### Domain: `{dom_result['domain']}` ({dom_result['file']} — {dom_result['count']} results)")
+        for i, row in enumerate(dom_result["results"], 1):
+            output.append(f"#### Result {i}")
+            for key, value in row.items():
+                value_str = str(value)
+                if not full and key not in UNTRUNCATED_COLS and len(value_str) > TRUNCATE_AT:
+                    value_str = value_str[:TRUNCATE_AT] + "..."
+                output.append(f"- **{key}:** {value_str}")
+            output.append("")
+    return "\n".join(output)
+
+
 def _require_design_system(parser, args):
     """Reject flags that only apply to --design-system mode."""
     if args.preview:
@@ -155,6 +262,39 @@ def _require_design_system(parser, args):
 
 def validate_args(parser, args):
     """Reject incompatible option combinations instead of silently ignoring flags."""
+    if args.list_categories:
+        conflicting = [
+            flag for flag, present in (
+                ("--domain", bool(args.domain)),
+                ("--stack", bool(args.stack)),
+                ("--category", bool(args.category)),
+                ("--design-system", args.design_system),
+                ("--rtl", args.rtl is not None),
+            )
+            if present
+        ]
+        if conflicting:
+            parser.error(f"--list-categories cannot be combined with {', '.join(conflicting)}")
+        if args.query is not None:
+            parser.error("--list-categories does not accept a search query")
+        _require_design_system(parser, args)
+        return
+    if args.category:
+        conflicting = [
+            flag for flag, present in (
+                ("--domain", bool(args.domain)),
+                ("--stack", bool(args.stack)),
+                ("--design-system", args.design_system),
+                ("--rtl", args.rtl is not None),
+            )
+            if present
+        ]
+        if conflicting:
+            parser.error(f"--category cannot be combined with {', '.join(conflicting)}")
+        _require_design_system(parser, args)
+        return
+    if args.query is None:
+        parser.error("the following arguments are required: query")
     if args.domain and args.stack:
         parser.error("--domain cannot be combined with --stack; run separate --domain and --stack queries")
     if args.design_system and args.domain:
@@ -179,8 +319,12 @@ def validate_args(parser, args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="UI Pro Max Search")
-    parser.add_argument("query", help="Search query")
+    parser.add_argument("query", nargs="?", default=None, help="Search query")
     parser.add_argument("--domain", "-d", choices=list(CSV_CONFIG.keys()), help="Search domain")
+    parser.add_argument("--category", "-c", choices=AVAILABLE_CATEGORIES or None,
+                        help=f"Browse or search a Level 1 skill category. Available: {', '.join(AVAILABLE_CATEGORIES)}")
+    parser.add_argument("--list-categories", action="store_true",
+                        help="List the multi-level skill taxonomy (Level 0 workflow stages -> Level 1 categories -> Level 2 domains/stacks -> Level 3 groups)")
     parser.add_argument("--rtl", nargs="?", const="all", choices=list(RTL_LEVEL_CHOICES), metavar="LEVEL",
                         help="Filter style/product results by RTL compatibility: full (mirrors without work), "
                              "partial (mirrors with per-component work), caveats (layout depends on reading "
@@ -216,8 +360,34 @@ if __name__ == "__main__":
     # Only an explicit --max-results counts as "given"; the default applies to --domain/--stack searches.
     max_results = MAX_RESULTS if args.max_results is None else args.max_results
 
+    # Taxonomy listing / category browse & search
+    if args.list_categories:
+        result = list_categories()
+        if result.get("error"):
+            exit_with_error(result["error"], result if args.json else None)
+        if args.json:
+            print(json_module.dumps(result, indent=2, ensure_ascii=False))
+        else:
+            print(format_taxonomy_output(result))
+    elif args.category:
+        if args.query is None:
+            result = get_category(args.category)
+            if result.get("error"):
+                exit_with_error(result["error"], result if args.json else None)
+            if args.json:
+                print(json_module.dumps(result, indent=2, ensure_ascii=False))
+            else:
+                print(format_category_info_output(result))
+        else:
+            result = search_category(args.query, args.category, max_results)
+            if result.get("error"):
+                exit_with_error(result["error"], result if args.json else None)
+            if args.json:
+                print(json_module.dumps(result, indent=2, ensure_ascii=False))
+            else:
+                print(format_category_search_output(result, full=args.full))
     # Design system takes priority
-    if args.design_system:
+    elif args.design_system:
         if args.rtl is not None:
             parser.error(
                 "--rtl is not supported with --design-system; "

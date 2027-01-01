@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "description": "Multi-level taxonomy organizing all 18 UI/UX Pro Max search domains and 23 technology stacks across Level 0 workflow stages, Level 1 skill categories, Level 2 domains/stacks, and Level 3 entry groups/tags.",
+  "levels": {
+    "level_0": "Master Workflow Stage (end-to-end delivery lifecycle)",
+    "level_1": "Skill Category (6 top-level groups usable via --category <id>)",
+    "level_2": "Search Domain (--domain <name>) or Technology Stack (--stack <name>)",
+    "level_3": "Entry Groups & Tags (topics, clusters, and ecosystem groupings inside each domain/stack)"
+  },
+  "workflow_stages": [
+    {
+      "id": "stage-1-strategy",
+      "order": 1,
+      "name": "Discover & Scope",
+      "master_prompt_steps": [1, 2],
+      "description": "Define product category, target user, JTBD, core loop, landing intent, and one-page system index before visual styling or code.",
+      "categories": ["product-strategy", "game-design"],
+      "primary_domains": ["product", "landing", "maps"]
+    },
+    {
+      "id": "stage-2-visual",
+      "order": 2,
+      "name": "Visual Direction & Tokens",
+      "master_prompt_steps": [3],
+      "description": "Lock a single style bible, semantic 60/30/10 light/dark color tokens, font pairings, approved Google Fonts, and vector icon rules.",
+      "categories": ["visual-design"],
+      "primary_domains": ["style", "color", "typography", "google-fonts", "icons"]
+    },
+    {
+      "id": "stage-3-ux",
+      "order": 3,
+      "name": "Structure, UX & Data",
+      "master_prompt_steps": [4],
+      "description": "Design accessible layouts, forms, resilient text, mobile/native touch ergonomics, charts, and web map accessibility.",
+      "categories": ["ux-accessibility"],
+      "primary_domains": ["ux", "web", "chart"]
+    },
+    {
+      "id": "stage-4-behavior",
+      "order": 4,
+      "name": "Behavior, Economy & Systems",
+      "master_prompt_steps": [5, 6],
+      "description": "Apply ethical engagement tactics, product psychology principles, balanced economy faucets/sinks, and verified interaction matrices.",
+      "categories": ["product-strategy", "game-design"],
+      "primary_domains": ["psychology", "tactics", "economy", "maps"]
+    },
+    {
+      "id": "stage-5-motion-3d",
+      "order": 5,
+      "name": "Motion, 3D & Polish",
+      "master_prompt_steps": [7],
+      "description": "Choreograph GSAP motion, run render-look-fix realistic 3D studio loops (Three.js/Blender/Unreal/C++), and strip cheap AI tells.",
+      "categories": ["motion-3d", "game-design"],
+      "primary_domains": ["gsap", "3d", "polish"]
+    },
+    {
+      "id": "stage-6-engineering",
+      "order": 6,
+      "name": "Implement & Verify",
+      "master_prompt_steps": [8],
+      "description": "Implement with version-aware idioms across 23 frameworks and React/Next.js performance patterns, then run pre-delivery QA.",
+      "categories": ["engineering-stacks"],
+      "primary_domains": ["react"]
+    }
+  ],
+  "categories": [
+    {
+      "id": "product-strategy",
+      "name": "Product & Strategy",
+      "workflow_stages": ["stage-1-strategy", "stage-4-behavior"],
+      "description": "Product category intelligence, landing conversion structures, and ethical product psychology principles.",
+      "when_to_use": "Starting a new product, choosing a landing page layout, checking industry anti-patterns/RTL survivability, or designing ethical onboarding, pricing, and habit loops.",
+      "domains": [
+        {
+          "id": "product",
+          "name": "Product Recommendations",
+          "file": "products.csv",
+          "workflow_stage": "stage-1-strategy",
+          "entry_groups": [
+            "Tech & SaaS",
+            "Fintech & Banking",
+            "Healthcare & Wellness",
+            "E-commerce & Marketplace",
+            "Local Services & Hospitality",
+            "Creative, Media & Lifestyle",
+            "Emerging Tech",
+            "RTL Survivability (full/partial/caveats)"
+          ],
+          "tags": ["saas", "industry", "reasoning", "rtl", "product-type", "anti-patterns"]
+        },
+        {
+          "id": "landing",
+          "name": "Landing Page Patterns",
+          "file": "landing.csv",
+          "workflow_stage": "stage-1-strategy",
+          "entry_groups": [
+            "Hero & Above-the-Fold",
+            "Social Proof & Trust",
+            "Pricing & Comparison",
+            "Product Demo & Interactive",
+            "Lead Capture & Funnels"
+          ],
+          "tags": ["landing-page", "cta", "conversion", "section-order", "pricing"]
+        },
+        {
+          "id": "psychology",
+          "name": "Product Psychology Principles",
+          "file": "product-psychology-principles.csv",
+          "workflow_stage": "stage-4-behavior",
+          "entry_groups": [
+            "Choice Architecture (Hick's Law, Paradox of Choice, Decoy, Default Bias)",
+            "Trust & Framing (Social Proof, Price Anchoring, Framing, Cognitive Fluency)",
+            "Momentum & Ownership (Zeigarnik, Goal-Gradient, Endowment, IKEA, Foot-in-the-Door)",
+            "Loss, Scarcity & Payoff (Loss Aversion, Scarcity & Urgency, Peak-End, Labor Illusion, Reciprocity, Von Restorff, Progressive Disclosure)"
+          ],
+          "tags": ["psychology", "behavioral-design", "pricing", "onboarding", "ethics", "conversion"]
+        }
+      ],
+      "stacks": []
+    },
+    {
+      "id": "visual-design",
+      "name": "Visual Design",
+      "workflow_stages": ["stage-2-visual"],
+      "description": "Visual style families, semantic color palettes, curated font pairings, approved Google Fonts, and accessible vector icons.",
+      "when_to_use": "Establishing a style bible, building light/dark semantic color tokens, pairing fonts, verifying open-licensed Google Fonts, or choosing Phosphor/Heroicons with proper accessibility semantics.",
+      "domains": [
+        {
+          "id": "style",
+          "name": "UI Styles",
+          "file": "styles.csv",
+          "workflow_stage": "stage-2-visual",
+          "entry_groups": [
+            "General Visual Families",
+            "Mobile-Specific Styles",
+            "Official Platform Systems (Fluent 2, Polaris, Spectrum, Apple Native)",
+            "Platform Materials (Liquid Glass)",
+            "BI & Analytics Styles",
+            "RTL-Compatible Styles"
+          ],
+          "tags": ["style-bible", "minimalism", "bento", "glassmorphism", "dark-mode", "rtl"]
+        },
+        {
+          "id": "color",
+          "name": "Color Palettes",
+          "file": "colors.csv",
+          "workflow_stage": "stage-2-visual",
+          "entry_groups": [
+            "Semantic Surface & Brand Tokens",
+            "Light & Dark Mode Contrast Pairs",
+            "Industry Mood Palettes",
+            "Destructive & Focus Ring Roles"
+          ],
+          "tags": ["color", "palette", "tokens", "contrast", "dark-mode", "hex"]
+        },
+        {
+          "id": "typography",
+          "name": "Font Pairings",
+          "file": "typography.csv",
+          "workflow_stage": "stage-2-visual",
+          "entry_groups": [
+            "Sans + Sans",
+            "Serif + Sans",
+            "Display + Sans",
+            "Serif + Serif",
+            "Mono + Sans & Mono + Mono",
+            "Editorial & Multilingual / CJK Pairings"
+          ],
+          "tags": ["typography", "font-pairing", "google-fonts", "tailwind-config", "hierarchy"]
+        },
+        {
+          "id": "google-fonts",
+          "name": "Google Fonts Catalog",
+          "file": "google-fonts.csv",
+          "workflow_stage": "stage-2-visual",
+          "entry_groups": [
+            "Sans Serif",
+            "Display",
+            "Handwriting",
+            "Serif",
+            "Monospace",
+            "Variable Axes & Script Subsets"
+          ],
+          "tags": ["google-fonts", "variable-fonts", "licenses", "subsets", "multilingual"]
+        },
+        {
+          "id": "icons",
+          "name": "Curated Vector Icons",
+          "file": "icons.csv",
+          "workflow_stage": "stage-2-visual",
+          "entry_groups": [
+            "Action & Controls",
+            "Navigation & Structure",
+            "Status & Alerts",
+            "Media & Files",
+            "Commerce & Communication",
+            "Contextual Semantics (decorative/meaningful/interactive)"
+          ],
+          "tags": ["icons", "phosphor", "heroicons", "svg", "aria-hidden", "accessible-name"]
+        }
+      ],
+      "stacks": []
+    },
+    {
+      "id": "ux-accessibility",
+      "name": "UX & Accessibility",
+      "workflow_stages": ["stage-3-ux"],
+      "description": "WCAG 2.2 accessibility, forms and error handling, resilient layout, mobile/native ergonomics, and accessible data visualizations.",
+      "when_to_use": "Auditing accessibility, fixing forms/focus/IME/chip wrapping bugs, designing iOS/Android touch ergonomics, or picking accessible chart and web-map patterns.",
+      "domains": [
+        {
+          "id": "ux",
+          "name": "UX Guidelines",
+          "file": "ux-guidelines.csv",
+          "workflow_stage": "stage-3-ux",
+          "entry_groups": [
+            "Accessibility & WCAG 2.2",
+            "Forms, Validation & Error Recovery",
+            "Layout, Breakpoints & Resilient Text",
+            "Navigation & Interaction Patterns",
+            "Web Maps & Geospatial A11y",
+            "Animation, Reduced Motion & Performance"
+          ],
+          "tags": ["ux", "wcag", "accessibility", "forms", "focus", "ime", "reflow", "web-maps"]
+        },
+        {
+          "id": "web",
+          "name": "App & Mobile Interface Guidelines",
+          "file": "app-interface.csv",
+          "workflow_stage": "stage-3-ux",
+          "entry_groups": [
+            "Mobile & Native Accessibility",
+            "Touch Targets & Safe Areas",
+            "Mobile Forms & Inputs",
+            "Native Navigation & Gestures",
+            "Feedback, Haptics & Performance"
+          ],
+          "tags": ["mobile", "ios", "android", "touch-target", "safe-area", "dynamic-type"]
+        },
+        {
+          "id": "chart",
+          "name": "Charts & Data Visualization",
+          "file": "charts.csv",
+          "workflow_stage": "stage-3-ux",
+          "entry_groups": [
+            "Trends & Time Series",
+            "Category Comparisons",
+            "Part-to-Whole & Hierarchies",
+            "Correlation, Distribution & Heatmaps",
+            "Geospatial & Funnels",
+            "Chart Accessibility & Table Fallbacks"
+          ],
+          "tags": ["charts", "data-viz", "dashboard", "a11y-fallback", "non-color-cues"]
+        }
+      ],
+      "stacks": []
+    },
+    {
+      "id": "motion-3d",
+      "name": "Motion & 3D",
+      "workflow_stages": ["stage-5-motion-3d"],
+      "description": "GSAP motion choreography, realistic AI 3D studio prompting across Three.js/Blender/Unreal/C++, and Three.js WebGPU/WebGL stack idioms.",
+      "when_to_use": "Adding purposeful GSAP transitions, building photorealistic 3D scenes/games/cinematics via render-look-fix critique loops, or implementing Three.js WebGPU/WebGL scenes.",
+      "domains": [
+        {
+          "id": "gsap",
+          "name": "GSAP Motion Presets",
+          "file": "motion.csv",
+          "workflow_stage": "stage-5-motion-3d",
+          "entry_groups": [
+            "Hover Micro-interactions",
+            "Scroll Reveal & Scrollytelling",
+            "Stagger Lists & Grids",
+            "Page Transitions",
+            "Ambient Decoration & Parallax",
+            "Loading States (Subtle / Standard / Complex)"
+          ],
+          "tags": ["gsap", "animation", "scrolltrigger", "stagger", "reduced-motion", "micro-interaction"]
+        },
+        {
+          "id": "3d",
+          "name": "Realistic 3D Studio Prompting",
+          "file": "realistic-3d-prompting.csv",
+          "workflow_stage": "stage-5-motion-3d",
+          "entry_groups": [
+            "Studio Setup & Engine Choice (Steps 01–02)",
+            "Render-Look-Fix Harness & Deterministic Clock (Step 03)",
+            "Location-Scout Briefs & Subagent Team Split (Step 04)",
+            "Persistent Mode Clock, Director Notes & Critic Model (Step 05)",
+            "Engine Pipelines: Blender MCP, AI Asset Desk, Unreal 5.9 MCP & C++ Path Tracer (Steps 06–09)",
+            "Photoreal Browser GI, Camera/Scale/Light Discipline & Replay Packaging (Techniques 10–12)"
+          ],
+          "tags": ["3d", "webgpu", "threejs", "blender", "unreal", "cpp", "path-tracer", "gi", "render-loop", "prompting"]
+        }
+      ],
+      "stacks": [
+        {
+          "id": "threejs",
+          "name": "Three.js",
+          "file": "stacks/threejs.csv",
+          "ecosystem": "3D & WebGL/WebGPU",
+          "entry_groups": ["Setup", "Geometry", "Raycasting", "Animation", "Camera", "Lighting"]
+        }
+      ]
+    },
+    {
+      "id": "game-design",
+      "name": "Game Design",
+      "workflow_stages": ["stage-1-strategy", "stage-4-behavior", "stage-5-motion-3d"],
+      "description": "Engagement and retention tactics, game economy mechanics, anti-cheap-AI game polish tricks, and one-page game design maps.",
+      "when_to_use": "Designing games, gamified apps, credit/point economies, one-page system diagrams, or running a premium-feel polish pass on AI-built interfaces.",
+      "domains": [
+        {
+          "id": "tactics",
+          "name": "Product & Game Tactics",
+          "file": "product-game-tactics.csv",
+          "workflow_stage": "stage-4-behavior",
+          "entry_groups": [
+            "Core Loop & Risk (Risk & Reward, So Close, Instant Retry, Combo, Power Spike)",
+            "Streaks & Return Hooks (Win Streak, Daily Streak, Come Back Later, Stop Them Early, Guilt Trip)",
+            "Collection & Progression (Empty Slot, Pick One of Three, Synergy, Guaranteed Prize, Surprise Reward, Prize Behind Glass, Gone Tomorrow)",
+            "Social & Cooperative Hooks (Revenge, Don't Let Them Down, Name Above You)"
+          ],
+          "tags": ["tactics", "retention", "streaks", "progression", "core-loop", "ethics"]
+        },
+        {
+          "id": "economy",
+          "name": "Game Economy Mechanics",
+          "file": "game-economy-mechanics.csv",
+          "workflow_stage": "stage-4-behavior",
+          "entry_groups": [
+            "Sources & Drains (Currency Faucets, Gold Sinks, Inflation Control)",
+            "Pricing & Scarcity (Dynamic Pricing, Resource Scarcity, Merchant Restocking)",
+            "Loops & Stakes (Item Durability, Crafting Loops, Risk vs. Reward, Endgame Economy)"
+          ],
+          "tags": ["economy", "faucets", "sinks", "pricing", "scarcity", "crafting", "inflation"]
+        },
+        {
+          "id": "polish",
+          "name": "Game Polish & Premium Feel",
+          "file": "game-polish-feel.csv",
+          "workflow_stage": "stage-5-motion-3d",
+          "entry_groups": [
+            "Visual Cohesion (One Style Everywhere, Kill the Purple Gradient, Real Fonts, Empty Space, One Hero Color, Shadows Ground It)",
+            "Tactile & Audio Feel (Buttons With Weight, Sound Before Polish, Animate the Reward)",
+            "Onboarding, Scope & Validation (Teach in 3 Seconds, Cut Half the Features, Strangers Playtest)"
+          ],
+          "tags": ["polish", "game-feel", "juice", "audio", "press-weight", "style-bible", "playtest"]
+        },
+        {
+          "id": "maps",
+          "name": "Game Design Maps",
+          "file": "game-design-maps.csv",
+          "workflow_stage": "stage-1-strategy",
+          "entry_groups": [
+            "System Indexing & Architecture (Index Systems, Anatomy of a One-Pager, Diagram Selection, Multi-Page Architecture)",
+            "Flows, Screens & Levels (Interface Wireframe, Feedback Loop, Entrances & Exits, Mission Map, Time Under Terrain, Tutorial Storyboard, Fair Attack)",
+            "Progression & Economy Maps (Branching Timeline, Two Possible Futures, Production Chain, Thresholds & Branches)",
+            "Matrices & Cold-Read QA (Roster Matrix, Interaction Matrix, Compact Alternatives, Cold-Read Audit)"
+          ],
+          "tags": ["maps", "one-pager", "stone-librande", "systems-design", "interaction-matrix", "cold-read"]
+        }
+      ],
+      "stacks": []
+    },
+    {
+      "id": "engineering-stacks",
+      "name": "Engineering Stacks",
+      "workflow_stages": ["stage-6-engineering"],
+      "description": "React/Next.js performance engineering plus 23 version-aware technology stack catalogs covering Web, 3D, Mobile, and Desktop frameworks.",
+      "when_to_use": "Implementing UI in a detected framework, eliminating React/Next.js waterfalls and rerenders, or checking version-specific idioms (including legacy migration queries).",
+      "domains": [
+        {
+          "id": "react",
+          "name": "React & Next.js Performance",
+          "file": "react-performance.csv",
+          "workflow_stage": "stage-6-engineering",
+          "entry_groups": [
+            "Async Waterfalls & Streaming",
+            "Bundle Size & Dynamic Imports",
+            "Rerender & Memoization",
+            "Rendering & Content Visibility",
+            "Server & Client Serialization",
+            "JS Performance"
+          ],
+          "tags": ["react", "nextjs", "performance", "waterfall", "suspense", "bundle", "rsc"]
+        }
+      ],
+      "stacks": [
+        {"id": "html-tailwind", "name": "HTML + Tailwind CSS", "file": "stacks/html-tailwind.csv", "ecosystem": "Web Core & Styling", "entry_groups": ["Layout", "Typography", "Images", "Colors", "Animation", "Forms"]},
+        {"id": "shadcn", "name": "shadcn/ui", "file": "stacks/shadcn.csv", "ecosystem": "Web Core & Styling", "entry_groups": ["Setup", "Form", "Components", "Registry", "Theming", "Dialog"]},
+        {"id": "react", "name": "React", "file": "stacks/react.csv", "ecosystem": "React Ecosystem", "entry_groups": ["Components", "Forms", "State", "Rendering", "Hooks", "Performance"]},
+        {"id": "nextjs", "name": "Next.js", "file": "stacks/nextjs.csv", "ecosystem": "React Ecosystem", "entry_groups": ["Routing", "Caching", "Rendering", "DataFetching", "Images", "Middleware"]},
+        {"id": "vue", "name": "Vue", "file": "stacks/vue.csv", "ecosystem": "Vue Ecosystem", "entry_groups": ["Reactivity", "Templates", "Performance", "Watchers", "Props", "Lifecycle"]},
+        {"id": "nuxtjs", "name": "Nuxt.js", "file": "stacks/nuxtjs.csv", "ecosystem": "Vue Ecosystem", "entry_groups": ["DataFetching", "State", "Routing", "Server", "Rendering", "Lifecycle"]},
+        {"id": "nuxt-ui", "name": "Nuxt UI", "file": "stacks/nuxt-ui.csv", "ecosystem": "Vue Ecosystem", "entry_groups": ["Forms", "Components", "Data", "Installation", "Overlays", "Navigation"]},
+        {"id": "svelte", "name": "Svelte", "file": "stacks/svelte.csv", "ecosystem": "Other Web Frameworks", "entry_groups": ["SvelteKit", "Reactivity", "Stores", "Props", "Events", "Lifecycle"]},
+        {"id": "astro", "name": "Astro", "file": "stacks/astro.csv", "ecosystem": "Other Web Frameworks", "entry_groups": ["Architecture", "Components", "Performance", "Routing", "Styling", "Data"]},
+        {"id": "angular", "name": "Angular", "file": "stacks/angular.csv", "ecosystem": "Other Web Frameworks", "entry_groups": ["Components", "Performance", "Routing", "State", "Forms", "Testing"]},
+        {"id": "laravel", "name": "Laravel", "file": "stacks/laravel.csv", "ecosystem": "Other Web Frameworks", "entry_groups": ["Blade Templates", "Livewire", "Inertia.js", "Components", "Forms", "Performance"]},
+        {"id": "threejs", "name": "Three.js", "file": "stacks/threejs.csv", "ecosystem": "3D & WebGL/WebGPU", "entry_groups": ["Setup", "Geometry", "Raycasting", "Animation", "Camera", "Lighting"]},
+        {"id": "swiftui", "name": "SwiftUI", "file": "stacks/swiftui.csv", "ecosystem": "Mobile Native & Cross-Platform", "entry_groups": ["State", "Layout", "Views", "Modifiers", "Navigation", "Lists"]},
+        {"id": "jetpack-compose", "name": "Jetpack Compose", "file": "stacks/jetpack-compose.csv", "ecosystem": "Mobile Native & Cross-Platform", "entry_groups": ["Layout", "State", "Performance", "Composable", "SideEffect", "Architecture"]},
+        {"id": "react-native", "name": "React Native", "file": "stacks/react-native.csv", "ecosystem": "Mobile Native & Cross-Platform", "entry_groups": ["Styling", "Lists", "Performance", "Components", "Navigation", "State"]},
+        {"id": "flutter", "name": "Flutter", "file": "stacks/flutter.csv", "ecosystem": "Mobile Native & Cross-Platform", "entry_groups": ["State", "Layout", "Widgets", "Lists", "Navigation", "Async"]},
+        {"id": "javafx", "name": "JavaFX", "file": "stacks/javafx.csv", "ecosystem": "Desktop & Cross-Platform Native", "entry_groups": ["Theme", "Controls", "Architecture", "FXML", "Layout", "Accessibility"]},
+        {"id": "wpf", "name": "WPF", "file": "stacks/wpf.csv", "ecosystem": "Desktop & Cross-Platform Native", "entry_groups": ["Styling", "Data Binding", "Commands", "Accessibility", "Architecture", "XAML"]},
+        {"id": "winui", "name": "WinUI 3", "file": "stacks/winui.csv", "ecosystem": "Desktop & Cross-Platform Native", "entry_groups": ["Architecture", "Controls", "Styling", "Accessibility", "XAML", "Navigation"]},
+        {"id": "avalonia", "name": "Avalonia", "file": "stacks/avalonia.csv", "ecosystem": "Desktop & Cross-Platform Native", "entry_groups": ["Styling", "Controls", "Cross-Platform", "Performance", "XAML", "Data Binding"]},
+        {"id": "uno", "name": "Uno Platform", "file": "stacks/uno.csv", "ecosystem": "Desktop & Cross-Platform Native", "entry_groups": ["Architecture", "Performance", "Styling", "XAML", "Conditional", "Navigation"]},
+        {"id": "uwp", "name": "UWP (Legacy)", "file": "stacks/uwp.csv", "ecosystem": "Desktop & Cross-Platform Native", "entry_groups": ["Controls", "Architecture", "XAML", "Styling", "Data Binding", "Performance"]},
+        {"id": "pyside6-qss", "name": "PySide6 / Qt QSS", "file": "stacks/pyside6-qss.csv", "ecosystem": "Desktop & Cross-Platform Native", "entry_groups": ["Layout", "Threading", "Animation", "Interaction", "Painting", "Typography"]}
+      ]
+    }
+  ]
+}
