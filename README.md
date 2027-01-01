@@ -208,7 +208,9 @@ Each rule includes:
 - **10 Game Economy Mechanics** - Game economy field notes transcribed from @Jessica74087045's slides, with synthesized applications for SaaS, consumer apps, creator tools, e-commerce, and playable ads plus cross-links to `tactics` and `psychology`. Search with `--domain economy`. See [Game Economy Mechanics](docs/game-economy-mechanics.md). Source: [@Jessica74087045](https://x.com/Jessica74087045/status/2138790991289028750).
 - **12 Game Polish / Premium Feel Tricks** - "Why AI Games Look Cheap" (Chinese post: "十二招让你AI游戏不再看起来廉价") transcribed from @leolee_log's 12 slides, with verbatim AI prompts, synthesized game and web/app UI implementation recipes, and cross-links to `tactics`, `psychology`, and `economy`. Search with `--domain polish`. See [Game Polish / Premium Feel](docs/game-polish-feel.md). Source: [@leolee_log](https://x.com/leolee_log/status/2138579163963633759).
 - **19 Game Design Maps** - Illustrated one-page game design mapping guides (`Start` + `01/18`–`18/18`, method by Stone Librande) transcribed from @1DavidNorman's 19 guides covering system indexing, progression timelines, wireframes, feedback loops, mission maps, pacing strips, combat timing, resource chains, roster/interaction matrices, and cold-read audits, with verbatim AI prompts, synthesized non-game product applications, and cross-links to `tactics`, `psychology`, `economy`, and `polish`. Search with `--domain maps`. See [Game Design Maps](docs/game-design-maps.md). Source: [@1DavidNorman](https://x.com/1DavidNorman/status/2138721824376512559).
-- **Consolidated Master System Prompt** - All 17 search domains, 23 stacks, workflow, ethical guardrails, CLI commands, and QA checklist condensed into one copy-paste system prompt for ChatGPT, Claude, Grok, Cursor, or Codex (works with or without the repo installed). See [Master Prompt (Markdown)](docs/MASTER-PROMPT.md) or [MASTER-PROMPT.txt](MASTER-PROMPT.txt).
+- **Realistic 3D Studio Prompting (9 Steps + 3 Prompt-Pack Techniques)** - Full 9-step realistic 3D prompting roadmap across Three.js + WebGPU + TSL, Blender 5.2 MCP, Unreal Engine 5.9 (`unreal-mcp`), fal/Higgsfield/Tripo, and engine-free C++17 path tracing, complete with verbatim prompts, studio choice rules, scale/lighting/material discipline, render-look-fix critique loops, and cross-links to `polish`, `maps`, `economy`, and `tactics`. Search with `--domain 3d`. See [Realistic 3D Studio Prompting](docs/3d-studio-prompting.md). Source: [@0xMovez](https://x.com/0xMovez/status/2133949526553567667).
+- **Multi-Level Skill Taxonomy** - Organizes all 18 search domains and 23 technology stacks across Level 0 workflow stages → Level 1 categories (`product-strategy`, `visual-design`, `ux-accessibility`, `motion-3d`, `game-design`, `engineering-stacks`) → Level 2 domains/stacks → Level 3 entry groups, backed by `taxonomy.json` and queryable via `--list-categories` and `--category <name>`. See [Skill Taxonomy](docs/SKILL-TAXONOMY.md).
+- **Consolidated Master System Prompt** - All 18 search domains, 23 stacks, multi-level taxonomy, workflow, ethical guardrails, CLI commands, and QA checklist condensed into one copy-paste system prompt for ChatGPT, Claude, Grok, Cursor, or Codex (works with or without the repo installed). See [Master Prompt (Markdown)](docs/MASTER-PROMPT.md) or [MASTER-PROMPT.txt](MASTER-PROMPT.txt).
 
 ### Resilient Text and Compact UI
 
@@ -368,7 +370,7 @@ If it is missing, install it yourself from [python.org](https://www.python.org/d
 
 ### Standalone Master Prompt (No Install Needed)
 
-Want all 17 domains, 23 stacks, workflow, ethical guardrails, and QA checklist in a single copy-paste prompt for ChatGPT, Claude, Grok, Cursor, or Codex? Copy [`MASTER-PROMPT.txt`](MASTER-PROMPT.txt) (or [`docs/MASTER-PROMPT.md`](docs/MASTER-PROMPT.md)) into your assistant's System Prompt / Custom Instructions.
+Want all 18 domains, 23 stacks, multi-level taxonomy, workflow, ethical guardrails, and QA checklist in a single copy-paste prompt for ChatGPT, Claude, Grok, Cursor, or Codex? Copy [`MASTER-PROMPT.txt`](MASTER-PROMPT.txt) (or [`docs/MASTER-PROMPT.md`](docs/MASTER-PROMPT.md)) into your assistant's System Prompt / Custom Instructions.
 
 ### Skill Mode (Auto-activate)
 
@@ -499,6 +501,13 @@ python3 .claude/skills/ui-ux-pro-max/scripts/search.py "rapid chip animation int
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "win streak retention" --domain tactics
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "social proof anchoring" --domain psychology
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "gold sinks dynamic pricing" --domain economy
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "buttons with weight animate reward" --domain polish
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "system index interaction matrix" --domain maps
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "45-second 4k webgpu render harness" --domain 3d
+
+# Multi-level skill taxonomy browse & Level 1 category search
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py --list-categories
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "webgpu lighting shadows" --category motion-3d
 
 # RTL / Arabic, Hebrew, Persian interfaces (style and product domains)
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "dashboard" --domain style --rtl=full

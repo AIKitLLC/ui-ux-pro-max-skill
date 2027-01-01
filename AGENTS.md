@@ -63,6 +63,13 @@ Available domains:
 - `economy`: Game Economy Mechanics — 10 game economy field notes framed for games and non-game products
 - `polish`: Game Polish / Premium Feel — 12 tricks ("Why AI Games Look Cheap") for AI-built games and web/app UIs
 - `maps`: Game Design Maps — 19 illustrated one-page game design mapping guides (David Norman, method by Stone Librande) for systems, mechanics, progression, economy, and cold-read reviews
+- `3d`: Realistic 3D Studio Prompting — 9-step roadmap + 3 prompt-pack techniques (`@0xMovez`) across Three.js WebGPU/TSL, Blender 5.2 MCP, Unreal Engine 5.9 MCP, fal/Higgsfield/Tripo, and C++17 path tracing
+
+Multi-level skill taxonomy (`docs/SKILL-TAXONOMY.md`, `taxonomy.json`):
+```bash
+python3 src/ui-ux-pro-max/scripts/search.py --list-categories
+python3 src/ui-ux-pro-max/scripts/search.py "<query>" --category motion-3d
+```
 
 Stack-specific guidance:
 ```bash

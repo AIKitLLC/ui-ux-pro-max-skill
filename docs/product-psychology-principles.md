@@ -12,7 +12,7 @@ This catalog is separate from `--domain tactics`. The tactics catalog is sourced
 
 Data file: `src/ui-ux-pro-max/data/product-psychology-principles.csv`
 
-Companion catalogs: [Product & Game Tactics](product-game-tactics.md) (`--domain tactics`), [Game Economy Mechanics](game-economy-mechanics.md) (`--domain economy`), [Game Polish / Premium Feel](game-polish-feel.md) (`--domain polish`), and [Game Design Maps](game-design-maps.md) (`--domain maps`)
+Companion catalogs: [Product & Game Tactics](product-game-tactics.md) (`--domain tactics`), [Game Economy Mechanics](game-economy-mechanics.md) (`--domain economy`), [Game Polish / Premium Feel](game-polish-feel.md) (`--domain polish`), [Game Design Maps](game-design-maps.md) (`--domain maps`), and [Realistic 3D Studio Prompting](3d-studio-prompting.md) (`--domain 3d`). See [Skill Taxonomy](SKILL-TAXONOMY.md).
 
 ## Search
 

@@ -20,8 +20,10 @@ Companion catalogs:
 - [Product Psychology Principles](product-psychology-principles.md), searched with `--domain psychology`
 - [Game Economy Mechanics](game-economy-mechanics.md), searched with `--domain economy`
 - [Game Design Maps](game-design-maps.md), searched with `--domain maps`
+- [Realistic 3D Studio Prompting](3d-studio-prompting.md), searched with `--domain 3d`
+- [Skill Taxonomy](SKILL-TAXONOMY.md), browsed with `--list-categories` / `--category <name>`
 
-The five catalogs stay separate so each source remains distinguishable.
+The catalogs stay separate so each source remains distinguishable.
 
 ## Search
 
