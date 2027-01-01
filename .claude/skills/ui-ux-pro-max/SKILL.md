@@ -185,6 +185,7 @@ python scripts/search.py "<keyword>" --domain <domain> [-n <max_results>]
 | Product Psychology Principles | `psychology` | `"social proof anchoring" --domain psychology` |
 | Game Economy Mechanics | `economy` | `"gold sinks dynamic pricing" --domain economy` |
 | Game Polish / Premium Feel | `polish` | `"buttons with weight animate reward" --domain polish` |
+| Game Design Maps | `maps` | `"system index branching timeline interaction matrix" --domain maps` |
 | RTL compatibility | `style`, `product` | `"dashboard" --domain style --rtl=full` |
 
 Domain is auto-detected from the query if `--domain` is omitted — but auto-detection can misroute overlapping terms (e.g. "font" matches both `typography` and `google-fonts`). If results look off-topic, pass `--domain` explicitly.

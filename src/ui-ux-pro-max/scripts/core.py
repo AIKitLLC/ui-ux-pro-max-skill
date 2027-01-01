@@ -105,6 +105,11 @@ CSV_CONFIG = {
         "file": "game-polish-feel.csv",
         "search_cols": ["Trick ID", "Trick Name", "Keywords", "Seen In"],
         "output_cols": ["Trick ID", "Trick Name", "Slide", "Seen In", "Keywords", "Slide Summary", "Slide Framing", "AI Prompt", "How To Build", "Common Mistake", "Implementation Recipe (Synthesis)", "Web & App UI Adaptation (Synthesis)", "Related Game Tactics", "Related Psychology Principles", "Related Economy Mechanics", "Source"]
+    },
+    "maps": {
+        "file": "game-design-maps.csv",
+        "search_cols": ["Map ID", "Map Name", "Maps What", "Keywords"],
+        "output_cols": ["Map ID", "Map Name", "Guide", "Maps What", "Keywords", "Guide Summary", "One-Page Layout", "How To Fill It In", "Questions & Surprises", "AI Prompt", "Common Mistake", "Product Application (Synthesis)", "Related Game Tactics", "Related Psychology Principles", "Related Economy Mechanics", "Related Polish Tricks", "Source"]
     }
 }
 
@@ -119,6 +124,8 @@ UNTRUNCATED_COLS = {
     "Product Application (Synthesis)", "UI/UX Hints (Synthesis)",
     "Ethical Guardrail (Synthesis)", "AI Prompt",
     "Implementation Recipe (Synthesis)", "Web & App UI Adaptation (Synthesis)",
+    "Guide Summary", "One-Page Layout", "How To Fill It In",
+    "Questions & Surprises",
 }
 
 STACK_CONFIG = {
@@ -921,7 +928,8 @@ def _domain_keywords():
         "tactics": ["win streak", "daily streak", "product tactic", "game tactic", "retention", "streak", "onboarding"],
         "psychology": ["social proof", "price anchoring", "anchoring", "hick's law", "loss aversion", "zeigarnik", "decoy effect", "endowment effect", "progressive disclosure", "peak-end", "paradox of choice", "framing effect", "labor illusion", "ikea effect", "von restorff", "default bias", "reciprocity", "goal-gradient", "cognitive fluency", "scarcity", "foot-in-the-door", "psychology principle", "product psychology", "habit"],
         "economy": ["game economy", "gold sink", "gold sinks", "currency sink", "currency faucet", "currency faucets", "dynamic pricing", "resource scarcity", "item durability", "crafting loop", "crafting loops", "merchant restocking", "inflation control", "endgame economy", "economy mechanic", "economy mechanics", "faucet", "sinks", "durability", "restocking", "inflation"],
-        "polish": ["game polish", "premium feel", "game feel", "ai game", "style bible", "one style everywhere", "purple gradient", "kill the purple gradient", "buttons with weight", "press weight", "sound before polish", "real fonts", "empty space", "one hero color", "contact shadow", "contact shadows", "shadows ground", "animate the reward", "count-up", "teach in 3 seconds", "ghost finger", "cut half the features", "strangers playtest", "playtest", "juice"]
+        "polish": ["game polish", "premium feel", "game feel", "ai game", "style bible", "one style everywhere", "purple gradient", "kill the purple gradient", "buttons with weight", "press weight", "sound before polish", "real fonts", "empty space", "one hero color", "contact shadow", "contact shadows", "shadows ground", "animate the reward", "count-up", "teach in 3 seconds", "ghost finger", "cut half the features", "strangers playtest", "playtest", "juice"],
+        "maps": ["game design map", "game design maps", "one-page game design", "one-pager", "stone librande", "index the game systems", "system index", "anatomy of a game one-pager", "branching timeline", "player progression", "which picture fits", "paper sketch to a screen", "inventory wireframe", "feedback loop", "loop that changes", "entrance and exit", "quest flowchart", "mission on the map", "time under the terrain", "time and space", "possible futures", "storyboard the change", "fair attack", "frame strip", "production chain", "roster matrix", "interaction matrix", "missing interaction rules", "thresholds and branches", "when a grid gets too big", "give each system its own page", "without narrating", "cold read"]
     }
     _DOMAIN_KEYWORDS_SIGNATURE = signature
     return _DOMAIN_KEYWORDS
@@ -960,7 +968,7 @@ def _rewrite_query_for_domain(query, domain, index):
 _DOMAIN_TIEBREAK_ORDER = [
     "ux", "product", "style", "color", "typography", "google-fonts",
     "chart", "landing", "icons", "gsap", "react", "web", "tactics", "psychology",
-    "economy", "polish",
+    "economy", "polish", "maps",
 ]
 _DOMAIN_TIEBREAK_RANK = {
     domain: rank for rank, domain in enumerate(_DOMAIN_TIEBREAK_ORDER)
