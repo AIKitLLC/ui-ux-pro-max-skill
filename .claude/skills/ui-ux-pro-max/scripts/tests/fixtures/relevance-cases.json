@@ -24,7 +24,8 @@
       "tactics",
       "psychology",
       "economy",
-      "polish"
+      "polish",
+      "maps"
     ],
     "stacks": [
       "react",
@@ -2027,6 +2028,58 @@
         "domain-positive"
       ],
       "notes": "Animate the Reward trick from Slide 09."
+    },
+    {
+      "id": "domain-maps-system-index",
+      "split": "calibration",
+      "mode": "domain",
+      "query": "index game systems rule owner ask which ids",
+      "domain": "maps",
+      "judgments": [
+        {
+          "identity": {
+            "Map Name": "Index the Game Systems"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Map Name": "Give Each System Its Own Page"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "exact-intent",
+        "domain-positive"
+      ],
+      "notes": "Index the Game Systems guide from Start (1 of 19)."
+    },
+    {
+      "id": "domain-maps-interaction-rules-paraphrase",
+      "split": "held_out",
+      "mode": "domain",
+      "query": "missing interaction rules action against target reverse pair",
+      "domain": "maps",
+      "judgments": [
+        {
+          "identity": {
+            "Map Name": "Find Missing Interaction Rules"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Map Name": "When a Grid Gets Too Big"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "paraphrase",
+        "domain-positive"
+      ],
+      "notes": "Find Missing Interaction Rules guide from 14/18 (15 of 19)."
     },
     {
       "id": "negative-gibberish-alpha",

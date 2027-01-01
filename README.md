@@ -207,7 +207,8 @@ Each rule includes:
 - **20 Product Psychology Principles** - Psychological principles transcribed from Abdrazak's product slides, framed for games and for SaaS, consumer apps, dev tools, and content sites. Search with `--domain psychology`. Source: [@Abdraza33602160](https://x.com/Abdraza33602160/status/2138402020180582413).
 - **10 Game Economy Mechanics** - Game economy field notes transcribed from @Jessica74087045's slides, with synthesized applications for SaaS, consumer apps, creator tools, e-commerce, and playable ads plus cross-links to `tactics` and `psychology`. Search with `--domain economy`. See [Game Economy Mechanics](docs/game-economy-mechanics.md). Source: [@Jessica74087045](https://x.com/Jessica74087045/status/2138790991289028750).
 - **12 Game Polish / Premium Feel Tricks** - "Why AI Games Look Cheap" (Chinese post: "十二招让你AI游戏不再看起来廉价") transcribed from @leolee_log's 12 slides, with verbatim AI prompts, synthesized game and web/app UI implementation recipes, and cross-links to `tactics`, `psychology`, and `economy`. Search with `--domain polish`. See [Game Polish / Premium Feel](docs/game-polish-feel.md). Source: [@leolee_log](https://x.com/leolee_log/status/2138579163963633759).
-- **Consolidated Master System Prompt** - All 16 search domains, 23 stacks, 7-step workflow, ethical guardrails, CLI commands, and QA checklist condensed into one copy-paste system prompt for ChatGPT, Claude, Grok, Cursor, or Codex (works with or without the repo installed). See [Master Prompt (Markdown)](docs/MASTER-PROMPT.md) or [MASTER-PROMPT.txt](MASTER-PROMPT.txt).
+- **19 Game Design Maps** - Illustrated one-page game design mapping guides (`Start` + `01/18`–`18/18`, method by Stone Librande) transcribed from @1DavidNorman's 19 guides covering system indexing, progression timelines, wireframes, feedback loops, mission maps, pacing strips, combat timing, resource chains, roster/interaction matrices, and cold-read audits, with verbatim AI prompts, synthesized non-game product applications, and cross-links to `tactics`, `psychology`, `economy`, and `polish`. Search with `--domain maps`. See [Game Design Maps](docs/game-design-maps.md). Source: [@1DavidNorman](https://x.com/1DavidNorman/status/2138721824376512559).
+- **Consolidated Master System Prompt** - All 17 search domains, 23 stacks, workflow, ethical guardrails, CLI commands, and QA checklist condensed into one copy-paste system prompt for ChatGPT, Claude, Grok, Cursor, or Codex (works with or without the repo installed). See [Master Prompt (Markdown)](docs/MASTER-PROMPT.md) or [MASTER-PROMPT.txt](MASTER-PROMPT.txt).
 
 ### Resilient Text and Compact UI
 
@@ -367,7 +368,7 @@ If it is missing, install it yourself from [python.org](https://www.python.org/d
 
 ### Standalone Master Prompt (No Install Needed)
 
-Want all 16 domains, 23 stacks, workflow, ethical guardrails, and QA checklist in a single copy-paste prompt for ChatGPT, Claude, Grok, Cursor, or Codex? Copy [`MASTER-PROMPT.txt`](MASTER-PROMPT.txt) (or [`docs/MASTER-PROMPT.md`](docs/MASTER-PROMPT.md)) into your assistant's System Prompt / Custom Instructions.
+Want all 17 domains, 23 stacks, workflow, ethical guardrails, and QA checklist in a single copy-paste prompt for ChatGPT, Claude, Grok, Cursor, or Codex? Copy [`MASTER-PROMPT.txt`](MASTER-PROMPT.txt) (or [`docs/MASTER-PROMPT.md`](docs/MASTER-PROMPT.md)) into your assistant's System Prompt / Custom Instructions.
 
 ### Skill Mode (Auto-activate)
 

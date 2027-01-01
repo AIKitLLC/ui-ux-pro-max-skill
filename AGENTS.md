@@ -62,6 +62,7 @@ Available domains:
 - `psychology`: Product Psychology Principles — 20 principles framed for games and non-game products
 - `economy`: Game Economy Mechanics — 10 game economy field notes framed for games and non-game products
 - `polish`: Game Polish / Premium Feel — 12 tricks ("Why AI Games Look Cheap") for AI-built games and web/app UIs
+- `maps`: Game Design Maps — 19 illustrated one-page game design mapping guides (David Norman, method by Stone Librande) for systems, mechanics, progression, economy, and cold-read reviews
 
 Stack-specific guidance:
 ```bash

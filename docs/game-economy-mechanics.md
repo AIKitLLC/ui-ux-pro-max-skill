@@ -21,8 +21,9 @@ Companion catalogs:
 - [Product & Game Tactics](product-game-tactics.md), searched with `--domain tactics`
 - [Product Psychology Principles](product-psychology-principles.md), searched with `--domain psychology`
 - [Game Polish / Premium Feel](game-polish-feel.md), searched with `--domain polish`
+- [Game Design Maps](game-design-maps.md), searched with `--domain maps`
 
-The four catalogs stay separate so each source remains distinguishable.
+The five catalogs stay separate so each source remains distinguishable.
 
 ## Search
 
