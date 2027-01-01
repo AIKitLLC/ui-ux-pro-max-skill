@@ -206,6 +206,7 @@ Each rule includes:
 - **20 Product & Game Tactics** - Engagement and retention patterns transcribed from Jacob Rodri's mobile-game tactics, framed for games and for SaaS, consumer apps, dev tools, and content sites. Search with `--domain tactics`. Source: [@jacobrodri_](https://x.com/jacobrodri_/status/2138278370404094235).
 - **20 Product Psychology Principles** - Psychological principles transcribed from Abdrazak's product slides, framed for games and for SaaS, consumer apps, dev tools, and content sites. Search with `--domain psychology`. Source: [@Abdraza33602160](https://x.com/Abdraza33602160/status/2138402020180582413).
 - **10 Game Economy Mechanics** - Game economy field notes transcribed from @Jessica74087045's slides, with synthesized applications for SaaS, consumer apps, creator tools, e-commerce, and playable ads plus cross-links to `tactics` and `psychology`. Search with `--domain economy`. See [Game Economy Mechanics](docs/game-economy-mechanics.md). Source: [@Jessica74087045](https://x.com/Jessica74087045/status/2138790991289028750).
+- **12 Game Polish / Premium Feel Tricks** - "Why AI Games Look Cheap" (Chinese post: "十二招让你AI游戏不再看起来廉价") transcribed from @leolee_log's 12 slides, with verbatim AI prompts, synthesized game and web/app UI implementation recipes, and cross-links to `tactics`, `psychology`, and `economy`. Search with `--domain polish`. See [Game Polish / Premium Feel](docs/game-polish-feel.md). Source: [@leolee_log](https://x.com/leolee_log/status/2138579163963633759).
 
 ### Resilient Text and Compact UI
 

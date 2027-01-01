@@ -23,7 +23,8 @@
       "google-fonts",
       "tactics",
       "psychology",
-      "economy"
+      "economy",
+      "polish"
     ],
     "stacks": [
       "react",
@@ -1974,6 +1975,58 @@
         "domain-positive"
       ],
       "notes": "Dynamic Pricing mechanic from Field Note 02."
+    },
+    {
+      "id": "domain-polish-buttons-with-weight",
+      "split": "calibration",
+      "mode": "domain",
+      "query": "buttons with weight press overshoot touch-down",
+      "domain": "polish",
+      "judgments": [
+        {
+          "identity": {
+            "Trick Name": "Buttons With Weight"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Trick Name": "Sound Before Polish"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "exact-intent",
+        "domain-positive"
+      ],
+      "notes": "Buttons With Weight trick from Slide 03."
+    },
+    {
+      "id": "domain-polish-animate-reward-paraphrase",
+      "split": "held_out",
+      "mode": "domain",
+      "query": "animate reward flying coins count-up scale pop",
+      "domain": "polish",
+      "judgments": [
+        {
+          "identity": {
+            "Trick Name": "Animate the Reward"
+          },
+          "grade": 2
+        },
+        {
+          "identity": {
+            "Trick Name": "Sound Before Polish"
+          },
+          "grade": 1
+        }
+      ],
+      "tags": [
+        "paraphrase",
+        "domain-positive"
+      ],
+      "notes": "Animate the Reward trick from Slide 09."
     },
     {
       "id": "negative-gibberish-alpha",

@@ -61,6 +61,7 @@ Available domains:
 - `tactics`: Product & Game Tactics — engagement and retention patterns for games and non-game products
 - `psychology`: Product Psychology Principles — 20 principles framed for games and non-game products
 - `economy`: Game Economy Mechanics — 10 game economy field notes framed for games and non-game products
+- `polish`: Game Polish / Premium Feel — 12 tricks ("Why AI Games Look Cheap") for AI-built games and web/app UIs
 
 Stack-specific guidance:
 ```bash

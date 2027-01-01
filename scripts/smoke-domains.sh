@@ -12,7 +12,7 @@ PYTHON=python3
 "$PYTHON" -c '' >/dev/null 2>&1 || PYTHON=python
 
 QUERY_OVERRIDE="${1:-}"
-EXPECTED_COUNT="${EXPECTED_DOMAIN_COUNT:-15}"
+EXPECTED_COUNT="${EXPECTED_DOMAIN_COUNT:-16}"
 
 smoke_query() {
   case "$1" in
@@ -31,6 +31,7 @@ smoke_query() {
     tactics) echo "win streak retention" ;;
     psychology) echo "social proof anchoring" ;;
     economy) echo "gold sinks dynamic pricing" ;;
+    polish) echo "buttons with weight animate reward" ;;
     *) return 1 ;;
   esac
 }
