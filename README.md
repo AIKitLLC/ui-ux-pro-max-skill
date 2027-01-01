@@ -33,6 +33,7 @@ Then ask your agent: *"Build a landing page for my SaaS product using UI UX Pro 
 
 ## More from AI Kit
 
+- [Game & Product Design Skills — AI Kit Edition](https://github.com/AIKitLLC/game-product-design-skills) — Standalone skill with the six game and product design domains (tactics, psychology, economy, polish, maps, 3D) and the master prompt. Install with `npx skills add AIKitLLC/game-product-design-skills`.
 - [Awesome Blood](https://github.com/AIKitLLC/awesome-blood) — Daily-verified directory of the Blood programming language ecosystem.
 - [AI Kit Fleet](https://github.com/AIKitLLC/aikit-fleet) — SDKs and CLI for AI Kit Studio.
 - [AI Kit World](https://github.com/AIKitLLC/aikit-world-si) — AI Kit's world and comic studio project.
